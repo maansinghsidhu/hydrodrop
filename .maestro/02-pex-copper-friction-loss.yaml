@@ -19,7 +19,7 @@ appId: com.northfield.hydrodrop
     id: "size_chip_ONE"
 - scrollUntilVisible:
     element:
-      id: "riser_selected_size"
+      id: "riser_dwv_text"
     direction: DOWN
     timeout: 10000
 - assertVisible:
