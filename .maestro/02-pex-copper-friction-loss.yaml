@@ -1,0 +1,31 @@
+appId: com.northfield.hydrodrop
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "nav_riser"
+- tapOn:
+    id: "nav_riser"
+- assertVisible:
+    id: "riser_schematic_canvas"
+- tapOn:
+    id: "mat_chip_COPPER_L"
+- scrollUntilVisible:
+    element:
+      id: "size_chip_ONE"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "size_chip_ONE"
+- scrollUntilVisible:
+    element:
+      id: "riser_selected_size"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "riser_selected_size"
+- assertVisible:
+    id: "riser_friction_text"
+- assertVisible:
+    id: "riser_dwv_text"
+- takeScreenshot: "maestro-artifacts/02-riser-canvas"

@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -167,51 +169,42 @@ private fun KpiMatrixStrip(
     val eval = result.selectedEvaluation
     val velSafe = eval.isVelocitySafe
     val psiSafe = eval.isPressureAdequate
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        KpiCell(
-            label = stringResource(R.string.kpi_wsfu_dfu),
-            value = stringResource(
-                R.string.kpi_wsfu_dfu_val,
-                String.format(Locale.US, "%.1f", result.totalWsfu),
-                String.format(Locale.US, "%.0f", result.totalDfu),
-            ),
-            accentColor = MaterialTheme.colorScheme.primary,
-            tag = "kpi_wsfu_dfu",
-            modifier = Modifier.weight(1f),
-        )
-        KpiCell(
-            label = stringResource(R.string.kpi_flow_gpm),
-            value = stringResource(
-                R.string.kpi_flow_val,
-                String.format(Locale.US, "%.1f", result.demandGpm),
-            ),
-            accentColor = MaterialTheme.colorScheme.secondary,
-            tag = "kpi_flow_gpm",
-            modifier = Modifier.weight(1f),
-        )
-        KpiCell(
-            label = stringResource(R.string.kpi_velocity_fps),
-            value = stringResource(
-                R.string.kpi_velocity_val,
-                String.format(Locale.US, "%.2f", eval.velocityFps),
-            ),
-            accentColor = if (velSafe) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
-            tag = "kpi_velocity_fps",
-            modifier = Modifier.weight(1f),
-        )
-        KpiCell(
-            label = "${job.selectedSize.label} ${stringResource(R.string.kpi_residual_psi)}",
-            value = stringResource(
-                R.string.kpi_residual_val,
-                String.format(Locale.US, "%.0f", eval.residualPsi),
-            ),
-            accentColor = if (psiSafe) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-            tag = "kpi_residual_psi",
-            modifier = Modifier.weight(1f),
-        )
+    val useTwoByTwo = LocalConfiguration.current.screenWidthDp < 520 || LocalDensity.current.fontScale >= 1.25f
+
+    val wsfuLabel = stringResource(R.string.kpi_wsfu_dfu)
+    val wsfuVal = stringResource(
+        R.string.kpi_wsfu_dfu_val,
+        String.format(Locale.US, "%.1f", result.totalWsfu),
+        String.format(Locale.US, "%.0f", result.totalDfu),
+    )
+    val flowLabel = stringResource(R.string.kpi_flow_gpm)
+    val flowVal = stringResource(R.string.kpi_flow_val, String.format(Locale.US, "%.1f", result.demandGpm))
+    val velLabel = stringResource(R.string.kpi_velocity_fps)
+    val velVal = stringResource(R.string.kpi_velocity_val, String.format(Locale.US, "%.2f", eval.velocityFps))
+    val psiLabel = "${job.selectedSize.label} ${stringResource(R.string.kpi_residual_psi)}"
+    val psiVal = stringResource(R.string.kpi_residual_val, String.format(Locale.US, "%.0f", eval.residualPsi))
+
+    val velColor = if (velSafe) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error
+    val psiColor = if (psiSafe) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+
+    if (useTwoByTwo) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                KpiCell(wsfuLabel, wsfuVal, MaterialTheme.colorScheme.primary, "kpi_wsfu_dfu", Modifier.weight(1f))
+                KpiCell(flowLabel, flowVal, MaterialTheme.colorScheme.secondary, "kpi_flow_gpm", Modifier.weight(1f))
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                KpiCell(velLabel, velVal, velColor, "kpi_velocity_fps", Modifier.weight(1f))
+                KpiCell(psiLabel, psiVal, psiColor, "kpi_residual_psi", Modifier.weight(1f))
+            }
+        }
+    } else {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            KpiCell(wsfuLabel, wsfuVal, MaterialTheme.colorScheme.primary, "kpi_wsfu_dfu", Modifier.weight(1f))
+            KpiCell(flowLabel, flowVal, MaterialTheme.colorScheme.secondary, "kpi_flow_gpm", Modifier.weight(1f))
+            KpiCell(velLabel, velVal, velColor, "kpi_velocity_fps", Modifier.weight(1f))
+            KpiCell(psiLabel, psiVal, psiColor, "kpi_residual_psi", Modifier.weight(1f))
+        }
     }
 }
 

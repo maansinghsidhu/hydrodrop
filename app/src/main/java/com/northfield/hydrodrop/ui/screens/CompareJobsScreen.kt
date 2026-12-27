@@ -35,7 +35,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -67,8 +67,9 @@ fun CompareJobsScreen(
     onDeleteJob: (String) -> Unit,
     onOpenPro: () -> Unit,
 ) {
-    var newJobName by remember { mutableStateOf("") }
-    var deleteTarget by remember { mutableStateOf<HydraulicJobEntity?>(null) }
+    var newJobName by rememberSaveable { mutableStateOf("") }
+    var deleteTargetId by rememberSaveable { mutableStateOf<String?>(null) }
+    val deleteTarget = savedJobs.firstOrNull { it.id == deleteTargetId }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -110,7 +111,7 @@ fun CompareJobsScreen(
                 entity = entity,
                 isActive = entity.id == job.id,
                 onSelect = { onLoadJob(entity) },
-                onRequestDelete = { deleteTarget = entity },
+                onRequestDelete = { deleteTargetId = entity.id },
             )
         }
     }
@@ -120,9 +121,9 @@ fun CompareJobsScreen(
             jobName = target.name,
             onConfirm = {
                 onDeleteJob(target.id)
-                deleteTarget = null
+                deleteTargetId = null
             },
-            onDismiss = { deleteTarget = null },
+            onDismiss = { deleteTargetId = null },
         )
     }
 }

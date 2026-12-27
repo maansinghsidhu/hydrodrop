@@ -38,8 +38,10 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.northfield.hydrodrop.R
 import com.northfield.hydrodrop.domain.BranchType
 import com.northfield.hydrodrop.domain.FixtureType
@@ -117,33 +119,38 @@ fun FixturesWorkbenchScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MatrixSectionHeader(
     onOpenImportDialog: () -> Unit,
     onClearFixtures: () -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
             text = stringResource(R.string.section_fixture_matrix),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f),
         )
-        TextButton(
-            onClick = onOpenImportDialog,
-            modifier = Modifier.testTag("btn_open_import"),
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(stringResource(R.string.action_import_text))
-        }
-        TextButton(
-            onClick = onClearFixtures,
-            modifier = Modifier.testTag("btn_clear_fixtures"),
-        ) {
-            Text(stringResource(R.string.action_reset_fixtures))
+            TextButton(
+                onClick = onOpenImportDialog,
+                modifier = Modifier.testTag("btn_open_import"),
+            ) {
+                Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(stringResource(R.string.action_import_text))
+            }
+            TextButton(
+                onClick = onClearFixtures,
+                modifier = Modifier.testTag("btn_clear_fixtures"),
+            ) {
+                Text(stringResource(R.string.action_reset_fixtures))
+            }
         }
     }
 }
@@ -314,9 +321,12 @@ private fun ParamStepperCell(
                 Text(
                     text = valueText,
                     style = HydroNumericStyle.copy(
-                        fontSize = MaterialTheme.typography.titleMedium.fontSize,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                     ),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    softWrap = false,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("${tagPrefix}_val"),
@@ -416,13 +426,16 @@ private fun FixtureCounterControls(
         Text(
             text = count.toString(),
             style = HydroNumericStyle.copy(
-                fontSize = MaterialTheme.typography.titleLarge.fontSize,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
             ),
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            softWrap = false,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = 2.dp)
                 .testTag("fix_count_${fixture.name}"),
         )
         Button(
