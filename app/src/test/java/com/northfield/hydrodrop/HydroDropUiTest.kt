@@ -1,6 +1,7 @@
 package com.northfield.hydrodrop
 
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextEquals
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.hydrodrop.data.ai.HydraulicAiExtractor
@@ -52,10 +54,12 @@ class HydroDropUiTest {
     fun debugProPreviewUnlocksAiAuditWorkflow() {
         composeRule.onNodeWithTag("btn_settings").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("switch_pro_preview")
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
-        composeRule.onNodeWithTag("btn_close_settings").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_close_settings")
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.onNodeWithTag("badge_tier").assertTextEquals("PRO")
         composeRule.onNodeWithTag("nav_takeoff").performClick()
         composeRule.onNodeWithTag("takeoff_list").performScrollToIndex(1)

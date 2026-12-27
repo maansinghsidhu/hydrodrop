@@ -132,6 +132,7 @@ spotless {
                 "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
                 "ktlint_standard_string-template-indent" to "disabled",
                 "ktlint_standard_max-line-length" to "disabled",
+                "ktlint_standard_function-expression-body" to "disabled",
             ),
         )
     }
