@@ -164,56 +164,71 @@ private fun TakeoffBomCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.testTag("takeoff_fittings_summary"),
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onShareText,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_share_text"),
-                ) {
-                    Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_share_text))
-                }
-                OutlinedButton(
-                    onClick = onExportCsv,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_export_csv"),
-                ) {
-                    Icon(Icons.Outlined.TableChart, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_export_csv))
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onExportPdf,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_export_pdf"),
-                ) {
-                    Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_export_pdf))
-                }
-                OutlinedButton(
-                    onClick = onOpenImport,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_takeoff_import"),
-                ) {
-                    Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_import_text))
-                }
-            }
+            TakeoffActionButtons(
+                onShareText = onShareText,
+                onExportCsv = onExportCsv,
+                onExportPdf = onExportPdf,
+                onOpenImport = onOpenImport,
+            )
+        }
+    }
+}
+
+@Composable
+private fun TakeoffActionButtons(
+    onShareText: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+    onOpenImport: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onShareText,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_share_text"),
+        ) {
+            Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_share_text))
+        }
+        OutlinedButton(
+            onClick = onExportCsv,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_export_csv"),
+        ) {
+            Icon(Icons.Outlined.TableChart, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_export_csv))
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onExportPdf,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_export_pdf"),
+        ) {
+            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_export_pdf))
+        }
+        OutlinedButton(
+            onClick = onOpenImport,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_takeoff_import"),
+        ) {
+            Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.action_import_text))
         }
     }
 }
@@ -237,10 +252,7 @@ private fun AiExtractorCard(
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = stringResource(R.string.ai_section_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.ai_section_title), style = MaterialTheme.typography.titleMedium)
             Text(
                 text = stringResource(R.string.ai_section_subtitle),
                 style = MaterialTheme.typography.bodySmall,
@@ -289,36 +301,31 @@ private fun AiExtractorCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                    Text(
-                        text = stringResource(R.string.ai_loading),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
+                    Text(text = stringResource(R.string.ai_loading), style = MaterialTheme.typography.bodySmall)
                 }
             }
-            aiResult?.let { res ->
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("ai_result_box"),
-                ) {
-                    Column(modifier = Modifier.padding(10.dp)) {
-                        Text(
-                            text = stringResource(
-                                if (res.usedLiveGemini) R.string.ai_live_badge else R.string.ai_preview_badge,
-                            ),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = res.auditSummary,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                }
-            }
+            aiResult?.let { AiResultPreviewCard(it) }
+        }
+    }
+}
+
+@Composable
+private fun AiResultPreviewCard(res: AiExtractionResult) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(8.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("ai_result_box"),
+    ) {
+        Column(modifier = Modifier.padding(10.dp)) {
+            Text(
+                text = stringResource(if (res.usedLiveGemini) R.string.ai_live_badge else R.string.ai_preview_badge),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = res.auditSummary, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -340,10 +347,7 @@ private fun CloudSyncQuickCard(
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = stringResource(R.string.sync_section_title),
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(text = stringResource(R.string.sync_section_title), style = MaterialTheme.typography.titleSmall)
             Text(
                 text = if (cloudSync.signedInEmail != null) {
                     stringResource(R.string.sync_signed_in, cloudSync.signedInEmail)

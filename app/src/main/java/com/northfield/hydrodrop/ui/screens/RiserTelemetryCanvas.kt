@@ -53,6 +53,15 @@ import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+private data class RiserPalette(
+    val primary: Color,
+    val safe: Color,
+    val warn: Color,
+    val error: Color,
+    val grid: Color,
+    val backdrop: Color,
+)
+
 @Composable
 fun RiserWorkbenchScreen(
     job: HydraulicJobInput,
@@ -67,10 +76,7 @@ fun RiserWorkbenchScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            MaterialSelectorCard(
-                selectedMaterial = job.material,
-                onSelectMaterial = onSelectMaterial,
-            )
+            MaterialSelectorCard(selectedMaterial = job.material, onSelectMaterial = onSelectMaterial)
         }
         item {
             RiserCanvasCard(
@@ -81,11 +87,7 @@ fun RiserWorkbenchScreen(
             )
         }
         item {
-            RiserTelemetryDetailsCard(
-                job = job,
-                result = result,
-                selectedEval = selectedEval,
-            )
+            RiserTelemetryDetailsCard(job = job, result = result, selectedEval = selectedEval)
         }
     }
 }
@@ -126,9 +128,47 @@ private fun MaterialSelectorCard(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RiserCanvasCard(
+    job: HydraulicJobInput,
+    result: HydraulicResult,
+    selectedEval: PipeSizeEvaluation,
+    onSelectNominalSize: (NominalPipeSize) -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(text = stringResource(R.string.riser_canvas_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.riser_canvas_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            RiserInteractiveCanvas(
+                job = job,
+                result = result,
+                selectedEval = selectedEval,
+                onSelectNominalSize = onSelectNominalSize,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = stringResource(R.string.label_scrubber_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            RiserSizeChipsRow(selectedSize = job.selectedSize, onSelectNominalSize = onSelectNominalSize)
+        }
+    }
+}
+
+@Composable
+private fun RiserInteractiveCanvas(
     job: HydraulicJobInput,
     result: HydraulicResult,
     selectedEval: PipeSizeEvaluation,
@@ -142,153 +182,109 @@ private fun RiserCanvasCard(
         animationSpec = spring(),
         label = "vel_ratio",
     )
-
     val a11ySummary = stringResource(
         R.string.riser_canvas_a11y,
         job.selectedSize.label,
         String.format(Locale.US, "%.2f", selectedEval.velocityFps),
         String.format(Locale.US, "%.1f", selectedEval.residualPsi),
     )
+    val palette = RiserPalette(
+        primary = MaterialTheme.colorScheme.primary,
+        safe = MaterialTheme.colorScheme.secondary,
+        warn = MaterialTheme.colorScheme.tertiary,
+        error = MaterialTheme.colorScheme.error,
+        grid = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+        backdrop = MaterialTheme.colorScheme.surfaceContainer,
+    )
 
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val safeColor = MaterialTheme.colorScheme.secondary
-    val warnColor = MaterialTheme.colorScheme.tertiary
-    val errorColor = MaterialTheme.colorScheme.error
-    val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
-    val riserBg = MaterialTheme.colorScheme.surfaceContainer
-
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = RoundedCornerShape(12.dp),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Text(
-                text = stringResource(R.string.riser_canvas_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(
-                text = stringResource(R.string.riser_canvas_subtitle),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Canvas(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(230.dp)
-                    .testTag("riser_schematic_canvas")
-                    .semantics { contentDescription = a11ySummary }
-                    .pointerInput(sizes) {
-                        detectTapGestures { offset ->
-                            val idx = ((offset.x / size.width) * (sizes.size - 1))
-                                .roundToInt()
-                                .coerceIn(0, sizes.lastIndex)
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onSelectNominalSize(sizes[idx])
-                        }
-                    }
-                    .pointerInput(sizes) {
-                        detectHorizontalDragGestures { change, _ ->
-                            change.consume()
-                            val idx = ((change.position.x / size.width) * (sizes.size - 1))
-                                .roundToInt()
-                                .coerceIn(0, sizes.lastIndex)
-                            if (sizes[idx] != job.selectedSize) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onSelectNominalSize(sizes[idx])
-                            }
-                        }
-                    },
-            ) {
-                drawRoundRect(
-                    color = riserBg,
-                    cornerRadius = CornerRadius(24f, 24f),
-                    size = size,
-                )
-                val dividerY = size.height * 0.48f
-                drawLine(
-                    color = gridColor,
-                    start = Offset(16f, dividerY),
-                    end = Offset(size.width - 16f, dividerY),
-                    strokeWidth = 2f,
-                )
-                drawRiserBranches(
-                    selectedEval = selectedEval,
-                    coldRatio = (result.coldGpm / max(1.0, result.demandGpm)).toFloat()
-                        .coerceIn(0.2f, 1.0f) * animatedVelRatio,
-                    hotRatio = (result.hotGpm / max(1.0, result.demandGpm)).toFloat()
-                        .coerceIn(0.15f, 1.0f) * animatedVelRatio,
-                    mainRatio = animatedVelRatio,
-                    primaryColor = primaryColor,
-                    safeColor = safeColor,
-                    warnColor = warnColor,
-                    errorColor = errorColor,
-                    gridColor = gridColor,
-                )
-                drawHeadLossCurve(
-                    evaluations = result.allSizeEvaluations,
-                    selectedIndex = selectedIndex,
-                    dividerY = dividerY,
-                    primaryColor = primaryColor,
-                    safeColor = safeColor,
-                    errorColor = errorColor,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = stringResource(R.string.label_scrubber_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                for (size in sizes) {
-                    FilterChip(
-                        selected = size == job.selectedSize,
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onSelectNominalSize(size)
-                        },
-                        label = { Text(text = size.label, style = HydroNumericStyle) },
-                        modifier = Modifier.testTag("size_chip_${size.name}"),
-                    )
+    Canvas(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(230.dp)
+            .testTag("riser_schematic_canvas")
+            .semantics { contentDescription = a11ySummary }
+            .pointerInput(sizes) {
+                detectTapGestures { offset ->
+                    val idx = ((offset.x / size.width) * (sizes.size - 1))
+                        .roundToInt()
+                        .coerceIn(0, sizes.lastIndex)
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onSelectNominalSize(sizes[idx])
                 }
             }
+            .pointerInput(sizes) {
+                detectHorizontalDragGestures { change, _ ->
+                    change.consume()
+                    val idx = ((change.position.x / size.width) * (sizes.size - 1))
+                        .roundToInt()
+                        .coerceIn(0, sizes.lastIndex)
+                    if (sizes[idx] != job.selectedSize) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onSelectNominalSize(sizes[idx])
+                    }
+                }
+            },
+    ) {
+        drawRoundRect(color = palette.backdrop, cornerRadius = CornerRadius(24f, 24f), size = size)
+        val dividerY = size.height * 0.48f
+        drawLine(
+            color = palette.grid,
+            start = Offset(16f, dividerY),
+            end = Offset(size.width - 16f, dividerY),
+            strokeWidth = 2f,
+        )
+        val coldRatio = (result.coldGpm / max(1.0, result.demandGpm)).toFloat()
+            .coerceIn(0.2f, 1.0f) * animatedVelRatio
+        val hotRatio = (result.hotGpm / max(1.0, result.demandGpm)).toFloat()
+            .coerceIn(0.15f, 1.0f) * animatedVelRatio
+        drawRiserBranches(selectedEval, Triple(animatedVelRatio, coldRatio, hotRatio), palette)
+        drawHeadLossCurve(result.allSizeEvaluations, selectedIndex, dividerY, palette)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RiserSizeChipsRow(
+    selectedSize: NominalPipeSize,
+    onSelectNominalSize: (NominalPipeSize) -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        for (size in NominalPipeSize.entries) {
+            FilterChip(
+                selected = size == selectedSize,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onSelectNominalSize(size)
+                },
+                label = { Text(text = size.label, style = HydroNumericStyle) },
+                modifier = Modifier.testTag("size_chip_${size.name}"),
+            )
         }
     }
 }
 
 private fun DrawScope.drawRiserBranches(
     selectedEval: PipeSizeEvaluation?,
-    coldRatio: Float,
-    hotRatio: Float,
-    mainRatio: Float,
-    primaryColor: Color,
-    safeColor: Color,
-    warnColor: Color,
-    errorColor: Color,
-    gridColor: Color,
+    ratiosTriple: Triple<Float, Float, Float>,
+    palette: RiserPalette,
 ) {
     val mainBarColor = when {
-        selectedEval == null || selectedEval.isVelocitySafe -> safeColor
-        selectedEval.velocityFps > 9.5 -> errorColor
-        else -> warnColor
+        selectedEval == null || selectedEval.isVelocitySafe -> palette.safe
+        selectedEval.velocityFps > 9.5 -> palette.error
+        else -> palette.warn
     }
     val trunkX = size.width * 0.14f
     val branchEndX = size.width * 0.88f
     val branchYs = listOf(size.height * 0.14f, size.height * 0.27f, size.height * 0.40f)
-    val ratios = listOf(mainRatio, coldRatio, hotRatio)
-    val colors = listOf(mainBarColor, primaryColor, warnColor)
+    val ratios = listOf(ratiosTriple.first, ratiosTriple.second, ratiosTriple.third)
+    val colors = listOf(mainBarColor, palette.primary, palette.warn)
 
     drawLine(
-        color = primaryColor,
+        color = palette.primary,
         start = Offset(trunkX, branchYs.first()),
         end = Offset(trunkX, branchYs.last()),
         strokeWidth = 8f,
@@ -296,7 +292,7 @@ private fun DrawScope.drawRiserBranches(
     )
     branchYs.forEachIndexed { idx, y ->
         drawLine(
-            color = gridColor,
+            color = palette.grid,
             start = Offset(trunkX, y),
             end = Offset(branchEndX, y),
             strokeWidth = 10f,
@@ -318,9 +314,7 @@ private fun DrawScope.drawHeadLossCurve(
     evaluations: List<PipeSizeEvaluation>,
     selectedIndex: Int,
     dividerY: Float,
-    primaryColor: Color,
-    safeColor: Color,
-    errorColor: Color,
+    palette: RiserPalette,
 ) {
     if (evaluations.isEmpty()) return
     val curveTop = dividerY + 22f
@@ -339,10 +333,10 @@ private fun DrawScope.drawHeadLossCurve(
     points.forEachIndexed { idx, pt ->
         if (idx == 0) path.moveTo(pt.x, pt.y) else path.lineTo(pt.x, pt.y)
     }
-    drawPath(path = path, color = primaryColor, style = Stroke(width = 5f, cap = StrokeCap.Round))
+    drawPath(path = path, color = palette.primary, style = Stroke(width = 5f, cap = StrokeCap.Round))
 
     points.forEachIndexed { idx, pt ->
-        val nodeColor = if (evaluations[idx].isVelocitySafe) safeColor else errorColor
+        val nodeColor = if (evaluations[idx].isVelocitySafe) palette.safe else palette.error
         val isSelected = idx == selectedIndex
         if (isSelected) {
             drawLine(

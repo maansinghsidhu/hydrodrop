@@ -90,7 +90,7 @@ class HydroCloudSyncRepository(private val context: Context) {
                 _state.update { it.copy(isBusy = false, signedInEmail = label) }
                 label
             } else {
-                throw IllegalStateException("Unsupported credential response")
+                error("Unsupported credential response")
             }
         }.onFailure { err ->
             _state.update { it.copy(isBusy = false, statusMessage = err.message) }

@@ -89,25 +89,31 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
     }
 
     fun launchPurchase(activity: Activity, plan: ProPlan): Boolean {
-        val details = _state.value.products[plan.productId] ?: return false
+        val details = _state.value.products[plan.productId]
+        val offerToken = if (plan.isSubscription) {
+            details?.subscriptionOfferDetails?.firstOrNull()?.offerToken
+        } else {
+            null
+        }
+        val canLaunch = details != null && (!plan.isSubscription || offerToken != null)
+        if (!canLaunch) return false
+
         val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
-            .setProductDetails(details)
-        if (plan.isSubscription) {
-            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken ?: return false
+            .setProductDetails(details!!)
+        if (offerToken != null) {
             productParamsBuilder.setOfferToken(offerToken)
         }
         val flowParams = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
             .build()
-        val result = billingClient.launchBillingFlow(activity, flowParams)
-        return result.responseCode == BillingClient.BillingResponseCode.OK
+        return billingClient.launchBillingFlow(activity, flowParams)
+            .responseCode == BillingClient.BillingResponseCode.OK
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
         when (result.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
-                val list = purchases.orEmpty()
-                handlePurchasesList(list, isSubs = true, preserveOther = true)
+                handlePurchasesList(purchases.orEmpty(), isSubs = true, preserveOther = true)
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
                 _state.update { it.copy(statusMessage = null) }
@@ -171,29 +177,20 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         isSubs: Boolean,
         preserveOther: Boolean,
     ) {
-        var subsOwned = if (preserveOther && !isSubs) _state.value.subsUnlocked else false
-        var lifetimeOwned = if (preserveOther && isSubs) _state.value.lifetimeUnlocked else false
+        var subsOwned = preserveOther && !isSubs && _state.value.subsUnlocked
+        var lifetimeOwned = preserveOther && isSubs && _state.value.lifetimeUnlocked
         var pending = false
         var label: String? = _state.value.activePlanLabel
 
-        for (purchase in purchases) {
-            if (purchase.purchaseState == Purchase.PurchaseState.PENDING) {
-                pending = true
-                continue
-            }
-            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
-                acknowledgeIfNeeded(purchase)
-                if (ProPlan.LIFETIME.productId in purchase.products) {
-                    lifetimeOwned = true
-                    label = ProPlan.LIFETIME.productId
-                }
-                if (ProPlan.YEARLY.productId in purchase.products) {
-                    subsOwned = true
-                    label = ProPlan.YEARLY.productId
-                }
-                if (ProPlan.MONTHLY.productId in purchase.products) {
-                    subsOwned = true
-                    if (label == null) label = ProPlan.MONTHLY.productId
+        purchases.forEach { purchase ->
+            when (purchase.purchaseState) {
+                Purchase.PurchaseState.PENDING -> pending = true
+                Purchase.PurchaseState.PURCHASED -> {
+                    acknowledgeIfNeeded(purchase)
+                    val detected = classifyPurchasedPlan(purchase)
+                    if (detected.first) lifetimeOwned = true
+                    if (detected.second) subsOwned = true
+                    label = detected.third ?: label
                 }
             }
         }
@@ -206,6 +203,19 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                 activePlanLabel = if (subsOwned || lifetimeOwned) label else null,
             )
         }
+    }
+
+    private fun classifyPurchasedPlan(purchase: Purchase): Triple<Boolean, Boolean, String?> {
+        val hasLifetime = ProPlan.LIFETIME.productId in purchase.products
+        val hasYearly = ProPlan.YEARLY.productId in purchase.products
+        val hasMonthly = ProPlan.MONTHLY.productId in purchase.products
+        val label = when {
+            hasLifetime -> ProPlan.LIFETIME.productId
+            hasYearly -> ProPlan.YEARLY.productId
+            hasMonthly -> ProPlan.MONTHLY.productId
+            else -> null
+        }
+        return Triple(hasLifetime, hasYearly || hasMonthly, label)
     }
 
     private fun acknowledgeIfNeeded(purchase: Purchase) {

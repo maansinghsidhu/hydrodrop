@@ -5,6 +5,24 @@ import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
+private data class FixtureTally(
+    val totalWsfu: Double,
+    val totalDfu: Double,
+    val coldWsfu: Double,
+    val hotWsfu: Double,
+    val totalFixtures: Int,
+    val hasFlushValve: Boolean,
+)
+
+private data class LineLossContext(
+    val flowGpm: Double,
+    val effectiveLengthFt: Double,
+    val staticSupplyPsi: Double,
+    val staticLossPsi: Double,
+    val valveLossPsi: Double,
+    val maxVelocityFps: Double,
+)
+
 object HydraulicSolver {
 
     private const val FT_TO_M = 0.3048
@@ -110,18 +128,17 @@ object HydraulicSolver {
             SupplySystemType.FLUSH_TANK -> flushTankCurve
             SupplySystemType.FLUSH_VALVE -> flushValveCurve
         }
-        for (i in 1 until table.size) {
-            val (x0, y0) = table[i - 1]
-            val (x1, y1) = table[i]
-            if (wsfu <= x1) {
-                val fraction = (wsfu - x0) / (x1 - x0)
-                return y0 + fraction * (y1 - y0)
-            }
+        val segment = (1 until table.size).firstOrNull { wsfu <= table[it].second.let { _ -> table[it].first } }
+        return if (segment != null) {
+            val (x0, y0) = table[segment - 1]
+            val (x1, y1) = table[segment]
+            y0 + ((wsfu - x0) / (x1 - x0)) * (y1 - y0)
+        } else {
+            val (xPrev, yPrev) = table[table.size - 2]
+            val (xLast, yLast) = table.last()
+            val tailSlope = (yLast - yPrev) / (xLast - xPrev)
+            yLast + (wsfu - xLast) * tailSlope
         }
-        val (xPrev, yPrev) = table[table.size - 2]
-        val (xLast, yLast) = table.last()
-        val tailSlope = (yLast - yPrev) / (xLast - xPrev)
-        return yLast + (wsfu - xLast) * tailSlope
     }
 
     /**
@@ -134,7 +151,7 @@ object HydraulicSolver {
         cFactor: Double,
         insideDiameterIn: Double,
     ): Double {
-        if (flowGpm <= 0.0 || lengthFt <= 0.0 || cFactor <= 0.0 || insideDiameterIn <= 0.0) {
+        if (listOf(flowGpm, lengthFt, cFactor, insideDiameterIn).any { it <= 0.0 }) {
             return 0.0
         }
         val lengthM = lengthFt * FT_TO_M
@@ -142,8 +159,7 @@ object HydraulicSolver {
         val diameterM = insideDiameterIn * IN_TO_M
         val numerator = 10.67 * lengthM * flowM3s.pow(1.852)
         val denominator = cFactor.pow(1.852) * diameterM.pow(4.87)
-        val headLossMeters = numerator / denominator
-        return headLossMeters * HEAD_M_TO_PSI
+        return (numerator / denominator) * HEAD_M_TO_PSI
     }
 
     fun velocityFps(flowGpm: Double, insideDiameterIn: Double): Double {
@@ -170,93 +186,47 @@ object HydraulicSolver {
     }
 
     fun solve(input: HydraulicJobInput): HydraulicResult {
-        var totalWsfu = 0.0
-        var totalDfu = 0.0
-        var coldWsfu = 0.0
-        var hotWsfu = 0.0
-        var totalFixtureCount = 0
-        var hasFlushValve = input.systemType == SupplySystemType.FLUSH_VALVE
-
-        input.fixtureCounts.forEach { (fixture, rawCount) ->
-            val count = max(0, rawCount)
-            if (count > 0) {
-                totalFixtureCount += count
-                totalWsfu += fixture.wsfu * count
-                totalDfu += fixture.dfu * count
-                coldWsfu += fixture.coldWsfu * count
-                hotWsfu += fixture.hotWsfu * count
-                if (fixture.defaultFlushValve) hasFlushValve = true
-            }
-        }
-
-        val effectiveSystem = if (hasFlushValve) SupplySystemType.FLUSH_VALVE else input.systemType
-        val totalGpm = wsfuToGpm(totalWsfu, effectiveSystem)
-        val coldGpm = wsfuToGpm(coldWsfu, effectiveSystem)
-        val hotGpm = wsfuToGpm(hotWsfu, SupplySystemType.FLUSH_TANK)
-        val branchGpm = when (input.branchType) {
-            BranchType.COLD -> if (coldGpm > 0.0) coldGpm else totalGpm
-            BranchType.HOT -> hotGpm
-            BranchType.DWV -> totalGpm
-        }
+        val tally = tallyFixtures(input)
+        val effectiveSystem = if (tally.hasFlushValve) SupplySystemType.FLUSH_VALVE else input.systemType
+        val totalGpm = wsfuToGpm(tally.totalWsfu, effectiveSystem)
+        val coldGpm = wsfuToGpm(tally.coldWsfu, effectiveSystem)
+        val hotGpm = wsfuToGpm(tally.hotWsfu, SupplySystemType.FLUSH_TANK)
+        val branchGpm = resolveBranchGpm(input.branchType, totalGpm, coldGpm, hotGpm)
 
         val lengthFt = max(0.0, input.developedLengthFt)
         val fittingPct = max(0.0, input.fittingAllowancePct)
         val equivalentFittingFt = lengthFt * (fittingPct / 100.0) * input.material.fittingLossFactor
-        val effectiveLengthFt = lengthFt + equivalentFittingFt
         val staticLossPsi = input.elevationGainFt * STATIC_PSI_PER_FT
         val valveLossPsi = valvePressureDropPsi(branchGpm, input.valveCv)
 
-        val evaluations = evaluateMaterialSizes(
-            material = input.material,
+        val context = LineLossContext(
             flowGpm = branchGpm,
-            effectiveLengthFt = effectiveLengthFt,
+            effectiveLengthFt = lengthFt + equivalentFittingFt,
             staticSupplyPsi = input.staticSupplyPsi,
             staticLossPsi = staticLossPsi,
             valveLossPsi = valveLossPsi,
             maxVelocityFps = input.branchType.maxVelocityFps,
         )
+        val evaluations = evaluateMaterialSizes(input.material, context)
         val selectedEval = evaluations.first { it.nominalSize == input.selectedSize }
         val recommendedSize = evaluations
             .firstOrNull { it.isVelocitySafe && it.isPressureAdequate }
             ?.nominalSize ?: NominalPipeSize.TWO
 
-        val comparisons = PipeMaterial.entries.map { mat ->
-            val matEvals = evaluateMaterialSizes(
-                material = mat,
-                flowGpm = branchGpm,
-                effectiveLengthFt = lengthFt * (1.0 + (fittingPct / 100.0) * mat.fittingLossFactor),
-                staticSupplyPsi = input.staticSupplyPsi,
-                staticLossPsi = staticLossPsi,
-                valveLossPsi = valveLossPsi,
-                maxVelocityFps = input.branchType.maxVelocityFps,
-            )
-            val rec = matEvals.firstOrNull { it.isVelocitySafe && it.isPressureAdequate } ?: matEvals.last()
-            MaterialComparisonRow(
-                material = mat,
-                recommendedSize = rec.nominalSize,
-                insideDiameterIn = rec.insideDiameterIn,
-                velocityFps = rec.velocityFps,
-                frictionLossPsi = rec.frictionLossPsi,
-                residualPsi = rec.residualPsi,
-                isCompliant = rec.isVelocitySafe && rec.isPressureAdequate,
-            )
-        }
-
-        val (dwvSize, dwvCap) = recommendDwvPipe(totalDfu)
-        val elbows = if (totalFixtureCount == 0) 0 else max(2, (lengthFt / 12.0).roundToInt())
-        val tees = if (totalFixtureCount == 0) 0 else max(1, totalFixtureCount - 1)
-        val valves = if (totalFixtureCount == 0) 0 else max(1, ceil(totalFixtureCount / 2.0).toInt())
+        val comparisons = buildMaterialComparisons(input, lengthFt, fittingPct, context)
+        val (dwvSize, dwvCap) = recommendDwvPipe(tally.totalDfu)
+        val (elbows, tees, valves) = estimateFittings(tally.totalFixtures, lengthFt)
 
         return HydraulicResult(
-            totalWsfu = totalWsfu,
-            totalDfu = totalDfu,
-            coldWsfu = coldWsfu,
-            hotWsfu = hotWsfu,
+            totalWsfu = tally.totalWsfu,
+            totalDfu = tally.totalDfu,
+            coldWsfu = tally.coldWsfu,
+            hotWsfu = tally.hotWsfu,
             demandGpm = branchGpm,
             coldGpm = coldGpm,
             hotGpm = hotGpm,
             equivalentFittingFt = equivalentFittingFt,
-            effectiveLengthFt = effectiveLengthFt,
+            effectiveLengthFt = context.effectiveLengthFt,
             staticHeadLossPsi = staticLossPsi,
             valveLossPsi = valveLossPsi,
             selectedEvaluation = selectedEval,
@@ -271,31 +241,92 @@ object HydraulicSolver {
         )
     }
 
+    private fun tallyFixtures(input: HydraulicJobInput): FixtureTally {
+        var totalWsfu = 0.0
+        var totalDfu = 0.0
+        var coldWsfu = 0.0
+        var hotWsfu = 0.0
+        var totalFixtures = 0
+        var hasFlushValve = input.systemType == SupplySystemType.FLUSH_VALVE
+
+        input.fixtureCounts.forEach { (fixture, rawCount) ->
+            val count = max(0, rawCount)
+            if (count > 0) {
+                totalFixtures += count
+                totalWsfu += fixture.wsfu * count
+                totalDfu += fixture.dfu * count
+                coldWsfu += fixture.coldWsfu * count
+                hotWsfu += fixture.hotWsfu * count
+                if (fixture.defaultFlushValve) hasFlushValve = true
+            }
+        }
+        return FixtureTally(totalWsfu, totalDfu, coldWsfu, hotWsfu, totalFixtures, hasFlushValve)
+    }
+
+    private fun resolveBranchGpm(
+        branchType: BranchType,
+        totalGpm: Double,
+        coldGpm: Double,
+        hotGpm: Double,
+    ): Double = when (branchType) {
+        BranchType.COLD -> if (coldGpm > 0.0) coldGpm else totalGpm
+        BranchType.HOT -> hotGpm
+        BranchType.DWV -> totalGpm
+    }
+
+    private fun buildMaterialComparisons(
+        input: HydraulicJobInput,
+        lengthFt: Double,
+        fittingPct: Double,
+        baseContext: LineLossContext,
+    ): List<MaterialComparisonRow> {
+        return PipeMaterial.entries.map { mat ->
+            val effectiveLen = lengthFt * (1.0 + (fittingPct / 100.0) * mat.fittingLossFactor)
+            val matEvals = evaluateMaterialSizes(
+                mat,
+                baseContext.copy(effectiveLengthFt = effectiveLen),
+            )
+            val rec = matEvals.firstOrNull { it.isVelocitySafe && it.isPressureAdequate } ?: matEvals.last()
+            MaterialComparisonRow(
+                material = mat,
+                recommendedSize = rec.nominalSize,
+                insideDiameterIn = rec.insideDiameterIn,
+                velocityFps = rec.velocityFps,
+                frictionLossPsi = rec.frictionLossPsi,
+                residualPsi = rec.residualPsi,
+                isCompliant = rec.isVelocitySafe && rec.isPressureAdequate,
+            )
+        }
+    }
+
+    private fun estimateFittings(totalFixtures: Int, lengthFt: Double): Triple<Int, Int, Int> {
+        if (totalFixtures == 0) return Triple(0, 0, 0)
+        val elbows = max(2, (lengthFt / 12.0).roundToInt())
+        val tees = max(1, totalFixtures - 1)
+        val valves = max(1, ceil(totalFixtures / 2.0).toInt())
+        return Triple(elbows, tees, valves)
+    }
+
     private fun evaluateMaterialSizes(
         material: PipeMaterial,
-        flowGpm: Double,
-        effectiveLengthFt: Double,
-        staticSupplyPsi: Double,
-        staticLossPsi: Double,
-        valveLossPsi: Double,
-        maxVelocityFps: Double,
+        ctx: LineLossContext,
     ): List<PipeSizeEvaluation> {
         return NominalPipeSize.entries.map { size ->
             val idIn = insideDiameterInches(material, size)
-            val fps = velocityFps(flowGpm, idIn)
+            val fps = velocityFps(ctx.flowGpm, idIn)
             val frictionPsi = hazenWilliamsLossPsi(
-                flowGpm = flowGpm,
-                lengthFt = effectiveLengthFt,
+                flowGpm = ctx.flowGpm,
+                lengthFt = ctx.effectiveLengthFt,
                 cFactor = material.hazenWilliamsC,
                 insideDiameterIn = idIn,
             )
             val per100 = hazenWilliamsLossPsi(
-                flowGpm = flowGpm,
+                flowGpm = ctx.flowGpm,
                 lengthFt = 100.0,
                 cFactor = material.hazenWilliamsC,
                 insideDiameterIn = idIn,
             )
-            val residual = staticSupplyPsi - staticLossPsi - frictionPsi - valveLossPsi
+            val residual = ctx.staticSupplyPsi - ctx.staticLossPsi - frictionPsi - ctx.valveLossPsi
             PipeSizeEvaluation(
                 nominalSize = size,
                 insideDiameterIn = idIn,
@@ -303,8 +334,8 @@ object HydraulicSolver {
                 frictionLossPsi = frictionPsi,
                 frictionPer100FtPsi = per100,
                 residualPsi = residual,
-                isVelocitySafe = fps <= maxVelocityFps,
-                isPressureAdequate = residual >= MIN_RESIDUAL_PSI || flowGpm <= 0.0,
+                isVelocitySafe = fps <= ctx.maxVelocityFps,
+                isPressureAdequate = residual >= MIN_RESIDUAL_PSI || ctx.flowGpm <= 0.0,
             )
         }
     }

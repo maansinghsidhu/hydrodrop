@@ -103,10 +103,7 @@ fun CompareJobsScreen(
             )
         }
         item {
-            Text(
-                text = stringResource(R.string.section_saved_jobs),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.section_saved_jobs), style = MaterialTheme.typography.titleMedium)
         }
         items(savedJobs, key = { it.id }) { entity ->
             SavedJobRow(
@@ -144,79 +141,17 @@ private fun MaterialComparisonCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
+            Text(text = stringResource(R.string.compare_matrix_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = stringResource(R.string.compare_matrix_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(
-                text = stringResource(
-                    R.string.compare_matrix_subtitle,
-                    String.format(Locale.US, "%.1f", demandGpm),
-                ),
+                text = stringResource(R.string.compare_matrix_subtitle, String.format(Locale.US, "%.1f", demandGpm)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = stringResource(R.string.col_material),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.weight(1.7f),
-                )
-                Text(
-                    text = stringResource(R.string.col_rec_size),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.weight(0.9f),
-                )
-                Text(
-                    text = stringResource(R.string.col_velocity),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.weight(0.9f),
-                )
-                Text(
-                    text = stringResource(R.string.col_loss),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.weight(0.9f),
-                )
-            }
+            MaterialComparisonHeader()
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
             val visibleRows = if (isPro) rows else rows.take(2)
-            visibleRows.forEach { row ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = row.material.displayName,
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1.7f),
-                    )
-                    Text(
-                        text = row.recommendedSize.label,
-                        style = HydroNumericStyle,
-                        modifier = Modifier.weight(0.9f),
-                    )
-                    Text(
-                        text = String.format(Locale.US, "%.2f", row.velocityFps),
-                        style = HydroNumericStyle,
-                        color = if (row.isCompliant) {
-                            MaterialTheme.colorScheme.secondary
-                        } else {
-                            MaterialTheme.colorScheme.error
-                        },
-                        modifier = Modifier.weight(0.9f),
-                    )
-                    Text(
-                        text = String.format(Locale.US, "%.1f", row.frictionLossPsi),
-                        style = HydroNumericStyle,
-                        modifier = Modifier.weight(0.9f),
-                    )
-                }
-            }
+            visibleRows.forEach { row -> MaterialComparisonItemRow(row) }
             if (!isPro) {
                 Spacer(modifier = Modifier.height(6.dp))
                 OutlinedButton(
@@ -235,6 +170,62 @@ private fun MaterialComparisonCard(
 }
 
 @Composable
+private fun MaterialComparisonHeader() {
+    Row(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(R.string.col_material),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.weight(1.7f),
+        )
+        Text(
+            text = stringResource(R.string.col_rec_size),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.weight(0.9f),
+        )
+        Text(
+            text = stringResource(R.string.col_velocity),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.weight(0.9f),
+        )
+        Text(
+            text = stringResource(R.string.col_loss),
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.weight(0.9f),
+        )
+    }
+}
+
+@Composable
+private fun MaterialComparisonItemRow(row: MaterialComparisonRow) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = row.material.displayName,
+            style = MaterialTheme.typography.bodySmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1.7f),
+        )
+        Text(text = row.recommendedSize.label, style = HydroNumericStyle, modifier = Modifier.weight(0.9f))
+        Text(
+            text = String.format(Locale.US, "%.2f", row.velocityFps),
+            style = HydroNumericStyle,
+            color = if (row.isCompliant) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
+            modifier = Modifier.weight(0.9f),
+        )
+        Text(
+            text = String.format(Locale.US, "%.1f", row.frictionLossPsi),
+            style = HydroNumericStyle,
+            modifier = Modifier.weight(0.9f),
+        )
+    }
+}
+
+@Composable
 private fun ValvePresetCard(
     valveCv: Double,
     valveLossPsi: Double,
@@ -249,10 +240,7 @@ private fun ValvePresetCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
-            Text(
-                text = stringResource(R.string.section_valve_presets),
-                style = MaterialTheme.typography.titleSmall,
-            )
+            Text(text = stringResource(R.string.section_valve_presets), style = MaterialTheme.typography.titleSmall)
             Spacer(modifier = Modifier.height(6.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -260,10 +248,7 @@ private fun ValvePresetCard(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(
-                            R.string.label_valve_cv,
-                            String.format(Locale.US, "%.1f", valveCv),
-                        ),
+                        text = stringResource(R.string.label_valve_cv, String.format(Locale.US, "%.1f", valveCv)),
                         style = HydroNumericStyle,
                     )
                     Text(

@@ -12,7 +12,8 @@ object TakeoffExporter {
         return buildString {
             appendLine("HydroDrop Hydraulic Takeoff — ${job.name}")
             appendLine("System: ${job.systemType.name} | Branch: ${job.branchType.name}")
-            appendLine("Pipe: ${job.material.displayName} @ ${job.selectedSize.label} (Rec: ${result.recommendedSize.label})")
+            val pipeDesc = "${job.material.displayName} @ ${job.selectedSize.label}"
+            appendLine("Pipe: $pipeDesc (Rec: ${result.recommendedSize.label})")
             appendLine(
                 String.format(
                     Locale.US,
@@ -32,10 +33,9 @@ object TakeoffExporter {
                 ),
             )
             appendLine("DWV Stack: ${result.recommendedDwvSize} (up to ${result.maxDwvDfuCapacity} DFU)")
-            appendLine(
-                "BOM: ${job.developedLengthFt.toInt()} ft pipe | " +
-                    "${result.estimatedElbows} elbows | ${result.estimatedTees} tees | ${result.estimatedValves} valves",
-            )
+            val fittingsLine = "${result.estimatedElbows} elbows | " +
+                "${result.estimatedTees} tees | ${result.estimatedValves} valves"
+            appendLine("BOM: ${job.developedLengthFt.toInt()} ft pipe | $fittingsLine")
             appendLine("--- Fixtures ---")
             job.fixtureCounts.forEach { (type, count) ->
                 if (count > 0) {

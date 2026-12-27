@@ -21,7 +21,6 @@ object FixtureImportParser {
         val segments = boundedText
             .split('\n', ';')
             .flatMap { line ->
-                // Split CSV rows only when a row isn't a single "Fixture,Count" pair
                 val commas = line.count { it == ',' }
                 if (commas > 1) line.split(',') else listOf(line)
             }
@@ -34,14 +33,15 @@ object FixtureImportParser {
 
         for (segment in segments) {
             val cleaned = segment.trimStart('\'', '"').trimEnd('"').trim()
-            if (cleaned.equals("fixture", ignoreCase = true) || cleaned.startsWith("fixture,", ignoreCase = true)) {
-                continue
+            val isHeader = cleaned.equals("fixture", ignoreCase = true) ||
+                cleaned.startsWith("fixture,", ignoreCase = true)
+            val pair = if (isHeader) null else extractPair(cleaned)
+            if (pair != null) {
+                val (fixture, count) = pair
+                val clamped = count.coerceIn(1, MAX_SINGLE_COUNT)
+                result[fixture] = ((result[fixture] ?: 0) + clamped).coerceAtMost(MAX_SINGLE_COUNT)
+                matched++
             }
-            val match = extractPair(cleaned) ?: continue
-            val (fixture, count) = match
-            val clamped = count.coerceIn(1, MAX_SINGLE_COUNT)
-            result[fixture] = ((result[fixture] ?: 0) + clamped).coerceAtMost(MAX_SINGLE_COUNT)
-            matched++
         }
 
         return ParseOutcome(
@@ -52,26 +52,23 @@ object FixtureImportParser {
     }
 
     private fun extractPair(segment: String): Pair<FixtureType, Int>? {
-        val nameFirst = nameFirstRegex.find(segment)
-        if (nameFirst != null) {
-            val namePart = nameFirst.groupValues[1].trim()
-            val count = nameFirst.groupValues[2].toIntOrNull()
-            val fixture = matchFixture(namePart)
-            if (fixture != null && count != null) {
-                return fixture to count
-            }
-        }
-        val countFirst = countFirstRegex.find(segment)
-        if (countFirst != null) {
-            val count = countFirst.groupValues[1].toIntOrNull()
-            val namePart = countFirst.groupValues[2].trim()
-            val fixture = matchFixture(namePart)
-            if (fixture != null && count != null) {
-                return fixture to count
-            }
-        }
-        val exactOnly = matchFixture(segment)
-        return exactOnly?.let { it to 1 }
+        return parseNameFirst(segment)
+            ?: parseCountFirst(segment)
+            ?: matchFixture(segment)?.let { it to 1 }
+    }
+
+    private fun parseNameFirst(segment: String): Pair<FixtureType, Int>? {
+        val match = nameFirstRegex.find(segment) ?: return null
+        val fixture = matchFixture(match.groupValues[1].trim()) ?: return null
+        val count = match.groupValues[2].toIntOrNull() ?: return null
+        return fixture to count
+    }
+
+    private fun parseCountFirst(segment: String): Pair<FixtureType, Int>? {
+        val match = countFirstRegex.find(segment) ?: return null
+        val count = match.groupValues[1].toIntOrNull() ?: return null
+        val fixture = matchFixture(match.groupValues[2].trim()) ?: return null
+        return fixture to count
     }
 
     private fun matchFixture(rawName: String): FixtureType? {

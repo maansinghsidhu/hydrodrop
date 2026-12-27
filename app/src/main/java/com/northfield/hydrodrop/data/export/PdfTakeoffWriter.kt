@@ -14,6 +14,27 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
 
+private class PdfPaints {
+    val header = Paint().apply {
+        color = Color.rgb(2, 107, 168)
+        textSize = 18f
+        isFakeBoldText = true
+    }
+    val title = Paint().apply {
+        color = Color.rgb(11, 25, 34)
+        textSize = 13f
+        isFakeBoldText = true
+    }
+    val body = Paint().apply {
+        color = Color.rgb(30, 48, 60)
+        textSize = 11f
+    }
+    val rule = Paint().apply {
+        color = Color.rgb(180, 206, 222)
+        strokeWidth = 1f
+    }
+}
+
 object PdfTakeoffWriter {
 
     private const val PAGE_WIDTH = 595
@@ -33,24 +54,10 @@ object PdfTakeoffWriter {
         val doc = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, 1).create()
         val page = doc.startPage(pageInfo)
-        val canvas = page.canvas
+        val paints = PdfPaints()
 
-        val titlePaint = Paint().apply {
-            color = Color.rgb(11, 25, 34)
-            textSize = 13f
-            isFakeBoldText = true
-        }
-        val bodyPaint = Paint().apply {
-            color = Color.rgb(30, 48, 60)
-            textSize = 11f
-        }
-        val rulePaint = Paint().apply {
-            color = Color.rgb(180, 206, 222)
-            strokeWidth = 1f
-        }
-
-        val yAfterSummary = drawSummaryBlock(canvas, job, result, titlePaint, bodyPaint, rulePaint)
-        drawFixtureBlock(canvas, yAfterSummary, job, result, fixtureLabels, titlePaint, bodyPaint)
+        val yAfterSummary = drawSummaryBlock(page.canvas, job, result, paints)
+        drawFixtureBlock(page.canvas, yAfterSummary, job, result, fixtureLabels, paints)
 
         doc.finishPage(page)
         FileOutputStream(outFile).use { stream -> doc.writeTo(stream) }
@@ -62,29 +69,22 @@ object PdfTakeoffWriter {
         canvas: Canvas,
         job: HydraulicJobInput,
         result: HydraulicResult,
-        titlePaint: Paint,
-        bodyPaint: Paint,
-        rulePaint: Paint,
+        paints: PdfPaints,
     ): Float {
-        val headerPaint = Paint().apply {
-            color = Color.rgb(2, 107, 168)
-            textSize = 18f
-            isFakeBoldText = true
-        }
         var y = 48f
-        canvas.drawText("HydroDrop Hydraulic Calculation Sheet", MARGIN_X, y, headerPaint)
+        canvas.drawText("HydroDrop Hydraulic Calculation Sheet", MARGIN_X, y, paints.header)
         y += 22f
         val jobMeta = "Job: ${job.name} | System: ${job.systemType.name} | Branch: ${job.branchType.name}"
-        canvas.drawText(jobMeta, MARGIN_X, y, bodyPaint)
+        canvas.drawText(jobMeta, MARGIN_X, y, paints.body)
         y += 16f
         val pipeMeta = "Pipe: ${job.material.displayName} @ ${job.selectedSize.label} | " +
             "Rec: ${result.recommendedSize.label}"
-        canvas.drawText(pipeMeta, MARGIN_X, y, bodyPaint)
+        canvas.drawText(pipeMeta, MARGIN_X, y, paints.body)
         y += 14f
-        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, rulePaint)
+        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, paints.rule)
         y += 22f
 
-        canvas.drawText("Hydraulic Telemetry Summary", MARGIN_X, y, titlePaint)
+        canvas.drawText("Hydraulic Telemetry Summary", MARGIN_X, y, paints.title)
         y += 18f
         val lines = listOf(
             String.format(Locale.US, "Total WSFU / DFU: %.1f WSFU / %.1f DFU", result.totalWsfu, result.totalDfu),
@@ -111,11 +111,11 @@ object PdfTakeoffWriter {
             "DWV Stack Sizing: ${result.recommendedDwvSize} (up to ${result.maxDwvDfuCapacity} DFU)",
         )
         for (line in lines) {
-            canvas.drawText(line, MARGIN_X, y, bodyPaint)
+            canvas.drawText(line, MARGIN_X, y, paints.body)
             y += 16f
         }
         y += 10f
-        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, rulePaint)
+        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, paints.rule)
         return y + 22f
     }
 
@@ -125,11 +125,10 @@ object PdfTakeoffWriter {
         job: HydraulicJobInput,
         result: HydraulicResult,
         fixtureLabels: Map<FixtureType, String>,
-        titlePaint: Paint,
-        bodyPaint: Paint,
+        paints: PdfPaints,
     ) {
         var y = startY
-        canvas.drawText("Fixture Schedule", MARGIN_X, y, titlePaint)
+        canvas.drawText("Fixture Schedule", MARGIN_X, y, paints.title)
         y += 18f
         job.fixtureCounts.forEach { (type, count) ->
             if (count > 0 && y < PAGE_HEIGHT - 80f) {
@@ -142,13 +141,13 @@ object PdfTakeoffWriter {
                     type.wsfu * count,
                     type.dfu * count,
                 )
-                canvas.drawText(line, MARGIN_X, y, bodyPaint)
+                canvas.drawText(line, MARGIN_X, y, paints.body)
                 y += 15f
             }
         }
         y += 14f
         val bomLine = "BOM: ${job.developedLengthFt.toInt()} ft pipe | ${result.estimatedElbows} elbows | " +
             "${result.estimatedTees} tees | ${result.estimatedValves} valves"
-        canvas.drawText(bomLine, MARGIN_X, y, bodyPaint)
+        canvas.drawText(bomLine, MARGIN_X, y, paints.body)
     }
 }

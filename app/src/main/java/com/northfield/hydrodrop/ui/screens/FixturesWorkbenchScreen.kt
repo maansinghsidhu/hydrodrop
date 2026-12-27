@@ -82,41 +82,16 @@ fun FixturesWorkbenchScreen(
             )
         }
         item {
-            LineParametersMatrixCard(
-                job = job,
-                onUpdateLineParams = onUpdateLineParams,
-            )
+            LineParametersMatrixCard(job = job, onUpdateLineParams = onUpdateLineParams)
         }
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.section_fixture_matrix),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(
-                    onClick = onOpenImportDialog,
-                    modifier = Modifier.testTag("btn_open_import"),
-                ) {
-                    Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.action_import_text))
-                }
-                TextButton(
-                    onClick = onClearFixtures,
-                    modifier = Modifier.testTag("btn_clear_fixtures"),
-                ) {
-                    Text(stringResource(R.string.action_reset_fixtures))
-                }
-            }
+            MatrixSectionHeader(
+                onOpenImportDialog = onOpenImportDialog,
+                onClearFixtures = onClearFixtures,
+            )
         }
         if (totalCount == 0) {
-            item {
-                EmptyFixtureMatrixCard(onLoadSample = onLoadSample)
-            }
+            item { EmptyFixtureMatrixCard(onLoadSample = onLoadSample) }
         }
         items(fixtureRows.size) { rowIndex ->
             val rowFixtures = fixtureRows[rowIndex]
@@ -136,6 +111,37 @@ fun FixturesWorkbenchScreen(
                     Spacer(modifier = Modifier.weight(1f))
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun MatrixSectionHeader(
+    onOpenImportDialog: () -> Unit,
+    onClearFixtures: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.section_fixture_matrix),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f),
+        )
+        TextButton(
+            onClick = onOpenImportDialog,
+            modifier = Modifier.testTag("btn_open_import"),
+        ) {
+            Icon(Icons.Outlined.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.action_import_text))
+        }
+        TextButton(
+            onClick = onClearFixtures,
+            modifier = Modifier.testTag("btn_clear_fixtures"),
+        ) {
+            Text(stringResource(R.string.action_reset_fixtures))
         }
     }
 }
@@ -333,7 +339,6 @@ private fun FixtureMatrixTile(
     onStep: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val haptics = LocalHapticFeedback.current
     val title = stringResource(fixture.labelRes())
     Surface(
         color = if (count > 0) {
@@ -373,54 +378,65 @@ private fun FixtureMatrixTile(
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(modifier = Modifier.height(6.dp))
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onStep(-1)
-                    },
-                    enabled = count > 0,
-                    contentPadding = PaddingValues(0.dp),
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("fix_minus_${fixture.name}"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Remove,
-                        contentDescription = stringResource(R.string.cd_decrement_fixture, title),
-                    )
-                }
-                Text(
-                    text = count.toString(),
-                    style = HydroNumericStyle.copy(
-                        fontSize = MaterialTheme.typography.titleLarge.fontSize,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(horizontal = 4.dp)
-                        .testTag("fix_count_${fixture.name}"),
-                )
-                Button(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onStep(1)
-                    },
-                    contentPadding = PaddingValues(0.dp),
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("fix_plus_${fixture.name}"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Add,
-                        contentDescription = stringResource(R.string.cd_increment_fixture, title),
-                    )
-                }
-            }
+            FixtureCounterControls(fixture = fixture, title = title, count = count, onStep = onStep)
+        }
+    }
+}
+
+@Composable
+private fun FixtureCounterControls(
+    fixture: FixtureType,
+    title: String,
+    count: Int,
+    onStep: (Int) -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        OutlinedButton(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onStep(-1)
+            },
+            enabled = count > 0,
+            contentPadding = PaddingValues(0.dp),
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("fix_minus_${fixture.name}"),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Remove,
+                contentDescription = stringResource(R.string.cd_decrement_fixture, title),
+            )
+        }
+        Text(
+            text = count.toString(),
+            style = HydroNumericStyle.copy(
+                fontSize = MaterialTheme.typography.titleLarge.fontSize,
+                fontWeight = FontWeight.Bold,
+            ),
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 4.dp)
+                .testTag("fix_count_${fixture.name}"),
+        )
+        Button(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onStep(1)
+            },
+            contentPadding = PaddingValues(0.dp),
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("fix_plus_${fixture.name}"),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Add,
+                contentDescription = stringResource(R.string.cd_increment_fixture, title),
+            )
         }
     }
 }
@@ -435,10 +451,7 @@ private fun EmptyFixtureMatrixCard(onLoadSample: () -> Unit) {
             .testTag("empty_matrix_card"),
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            Text(
-                text = stringResource(R.string.empty_matrix_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.empty_matrix_title), style = MaterialTheme.typography.titleMedium)
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = stringResource(R.string.empty_matrix_body),
