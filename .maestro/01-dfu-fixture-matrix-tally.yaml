@@ -1,0 +1,35 @@
+appId: com.northfield.hydrodrop
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "kpi_wsfu_dfu"
+- assertVisible:
+    id: "kpi_flow_gpm"
+- tapOn:
+    id: "chip_flush_valve"
+- scrollUntilVisible:
+    element:
+      id: "fix_plus_LAVATORY"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "fix_plus_LAVATORY"
+- takeScreenshot: "maestro-artifacts/01-fixture-matrix"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_import"
+    direction: UP
+    timeout: 10000
+- tapOn:
+    id: "btn_open_import"
+- assertVisible:
+    id: "input_import_text"
+- tapOn:
+    id: "input_import_text"
+- inputText: "Lavatory x2, Shower x1"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_import"
+- assertVisible:
+    id: "kpi_wsfu_dfu"

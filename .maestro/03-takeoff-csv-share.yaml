@@ -1,0 +1,58 @@
+appId: com.northfield.hydrodrop
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_settings"
+- tapOn:
+    id: "btn_settings"
+- assertVisible:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "switch_pro_preview"
+- tapOn:
+    id: "btn_close_settings"
+- assertVisible: "PRO"
+- tapOn:
+    id: "nav_compare"
+- scrollUntilVisible:
+    element:
+      id: "input_job_name"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "input_job_name"
+- inputText: "Civic Tower"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_job"
+- tapOn:
+    id: "nav_takeoff"
+- assertVisible:
+    id: "takeoff_pipe_summary"
+- assertVisible:
+    id: "takeoff_fittings_summary"
+- scrollUntilVisible:
+    element:
+      id: "input_ai_notes"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "input_ai_notes"
+- inputText: "Toilet x2, Lavatory x2, Shower x1"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_run_audit"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_ai_run_audit"
+- scrollUntilVisible:
+    element:
+      id: "ai_result_box"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "ai_result_box"
+- takeScreenshot: "maestro-artifacts/03-takeoff-pro-ai"

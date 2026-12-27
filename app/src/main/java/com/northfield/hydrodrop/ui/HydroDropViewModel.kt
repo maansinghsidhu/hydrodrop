@@ -6,6 +6,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.hydrodrop.data.ai.AiExtractionResult
 import com.northfield.hydrodrop.data.ai.HydraulicAiExtractor
@@ -88,6 +89,7 @@ fun defaultSampleJob(): HydraulicJobInput = HydraulicJobInput(
 
 class HydroDropViewModel(
     application: Application,
+    private val savedStateHandle: SavedStateHandle,
 ) : AndroidViewModel(application) {
 
     private val db = HydroDropDatabase.getInstance(application)
@@ -97,7 +99,10 @@ class HydroDropViewModel(
     private val aiExtractor = HydraulicAiExtractor(application)
     private val cloudRepo = HydroCloudSyncRepository(application)
 
-    private val activeTabFlow = MutableStateFlow(WorkbenchTab.FIXTURES)
+    private val initialTab = runCatching {
+        WorkbenchTab.valueOf(savedStateHandle.get<String>(KEY_ACTIVE_TAB).orEmpty())
+    }.getOrDefault(WorkbenchTab.FIXTURES)
+    private val activeTabFlow = MutableStateFlow(initialTab)
     private val activeJobFlow = MutableStateFlow(defaultSampleJob())
     private val transientState = MutableStateFlow(TransientUiFlags())
     private val debugProOverride = MutableStateFlow<Boolean?>(null)
@@ -169,15 +174,20 @@ class HydroDropViewModel(
     }
 
     fun selectTab(tab: WorkbenchTab) {
+        savedStateHandle[KEY_ACTIVE_TAB] = tab.name
         activeTabFlow.value = tab
     }
 
     fun setTabFromIntent(tabName: String?) {
-        when (tabName?.lowercase(Locale.US)) {
-            "riser" -> activeTabFlow.value = WorkbenchTab.RISER
-            "compare" -> activeTabFlow.value = WorkbenchTab.COMPARE
-            "takeoff" -> activeTabFlow.value = WorkbenchTab.TAKEOFF
-            "fixtures" -> activeTabFlow.value = WorkbenchTab.FIXTURES
+        val resolved = when (tabName?.lowercase(Locale.US)) {
+            "riser" -> WorkbenchTab.RISER
+            "compare" -> WorkbenchTab.COMPARE
+            "takeoff" -> WorkbenchTab.TAKEOFF
+            "fixtures" -> WorkbenchTab.FIXTURES
+            else -> null
+        }
+        if (resolved != null) {
+            selectTab(resolved)
         }
     }
 
@@ -455,6 +465,10 @@ class HydroDropViewModel(
     override fun onCleared() {
         super.onCleared()
         billingRepo.release()
+    }
+
+    companion object {
+        private const val KEY_ACTIVE_TAB = "active_tab"
     }
 }
 

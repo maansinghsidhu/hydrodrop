@@ -16,7 +16,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        dispatchIntentExtras(intent)
+        if (savedInstanceState == null) {
+            dispatchIntentExtras(intent)
+        }
         setContent {
             HydroDropApp(viewModel = viewModel)
         }

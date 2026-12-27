@@ -34,7 +34,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -61,7 +61,8 @@ fun PaywallBottomSheet(
     onRestorePurchases: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var selectedPlan by remember { mutableStateOf(ProPlan.YEARLY) }
+    var selectedPlanName by rememberSaveable { mutableStateOf(ProPlan.YEARLY.name) }
+    val selectedPlan = ProPlan.valueOf(selectedPlanName)
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -79,21 +80,21 @@ fun PaywallBottomSheet(
                 price = stringResource(R.string.plan_yearly_price),
                 selected = selectedPlan == ProPlan.YEARLY,
                 tag = "plan_yearly",
-                onClick = { selectedPlan = ProPlan.YEARLY },
+                onClick = { selectedPlanName = ProPlan.YEARLY.name },
             )
             PlanOptionCard(
                 title = stringResource(R.string.plan_monthly),
                 price = stringResource(R.string.plan_monthly_price),
                 selected = selectedPlan == ProPlan.MONTHLY,
                 tag = "plan_monthly",
-                onClick = { selectedPlan = ProPlan.MONTHLY },
+                onClick = { selectedPlanName = ProPlan.MONTHLY.name },
             )
             PlanOptionCard(
                 title = stringResource(R.string.plan_lifetime),
                 price = stringResource(R.string.plan_lifetime_price),
                 selected = selectedPlan == ProPlan.LIFETIME,
                 tag = "plan_lifetime",
-                onClick = { selectedPlan = ProPlan.LIFETIME },
+                onClick = { selectedPlanName = ProPlan.LIFETIME.name },
             )
             if (!billing.isStoreConnected) {
                 Text(
@@ -392,7 +393,7 @@ fun ImportFixtureDialog(
     onImport: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var inputText by remember { mutableStateOf("") }
+    var inputText by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
