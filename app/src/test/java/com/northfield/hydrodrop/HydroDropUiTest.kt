@@ -2,9 +2,10 @@ package com.northfield.hydrodrop
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -51,10 +52,9 @@ class HydroDropUiTest {
     fun debugProPreviewUnlocksAiAuditWorkflow() {
         composeRule.onNodeWithTag("btn_settings").performClick()
         composeRule.onNodeWithTag("switch_pro_preview").performClick()
+        composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
         composeRule.onNodeWithTag("btn_close_settings").performClick()
-        composeRule.waitUntil(timeoutMillis = 5000) {
-            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
-        }
+        composeRule.onNodeWithTag("badge_tier").assertTextEquals("PRO")
         composeRule.onNodeWithTag("nav_takeoff").performClick()
         composeRule.onNodeWithTag("takeoff_list").performScrollToIndex(1)
         composeRule.onNodeWithTag("input_ai_notes").performTextInput("Lavatory x2, Shower x1")

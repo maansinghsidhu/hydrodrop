@@ -86,7 +86,7 @@ fun defaultSampleJob(): HydraulicJobInput = HydraulicJobInput(
     ),
 )
 
-class HydroDropViewModel @JvmOverloads constructor(
+class HydroDropViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
 
@@ -100,6 +100,8 @@ class HydroDropViewModel @JvmOverloads constructor(
     private val activeTabFlow = MutableStateFlow(WorkbenchTab.FIXTURES)
     private val activeJobFlow = MutableStateFlow(defaultSampleJob())
     private val transientState = MutableStateFlow(TransientUiFlags())
+    private val debugProOverride = MutableStateFlow<Boolean?>(null)
+    private val dynamicColorOverride = MutableStateFlow<Boolean?>(null)
 
     val uiState: StateFlow<HydroDropUiState> = combine(
         activeTabFlow,
@@ -109,15 +111,23 @@ class HydroDropViewModel @JvmOverloads constructor(
         billingRepo.state,
         cloudRepo.state,
         transientState,
+        debugProOverride,
+        dynamicColorOverride,
     ) { values ->
         val tab = values[0] as WorkbenchTab
         val job = values[1] as HydraulicJobInput
         @Suppress("UNCHECKED_CAST")
         val saved = values[2] as List<HydraulicJobEntity>
-        val prefs = values[3] as HydroPreferences
+        val rawPrefs = values[3] as HydroPreferences
         val billing = values[4] as BillingUiState
         val cloud = values[5] as CloudSyncState
         val flags = values[6] as TransientUiFlags
+        val proOverride = values[7] as Boolean?
+        val dynOverride = values[8] as Boolean?
+        val prefs = rawPrefs.copy(
+            debugProPreview = proOverride ?: rawPrefs.debugProPreview,
+            useDynamicColor = dynOverride ?: rawPrefs.useDynamicColor,
+        )
 
         HydroDropUiState(
             activeTab = tab,
@@ -345,10 +355,12 @@ class HydroDropViewModel @JvmOverloads constructor(
     }
 
     fun setDynamicColor(enabled: Boolean) {
+        dynamicColorOverride.value = enabled
         viewModelScope.launch { prefsRepo.setUseDynamicColor(enabled) }
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        debugProOverride.value = enabled
         viewModelScope.launch { prefsRepo.setDebugProPreview(enabled) }
     }
 
