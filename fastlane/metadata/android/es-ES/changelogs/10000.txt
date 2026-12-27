@@ -1,0 +1,5 @@
+Versión inicial v1.0.0:
+- Matriz WSFU/DFU IPC/UPC sin conexión con cálculo GPM por curva de Hunter.
+- Lienzo de montantes con barras térmicas de velocidad FPS y pérdida Hazen-Williams.
+- Dimensionamiento PEX-A, PEX-B, Cobre L/M y CPVC + recomendación de columna DWV.
+- Share Target, widget Glance, exportación CSV/Texto/PDF, extractor de bocetos IA y sincronización en la nube.

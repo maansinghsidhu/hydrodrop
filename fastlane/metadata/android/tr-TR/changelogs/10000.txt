@@ -1,0 +1,5 @@
+İlk v1.0.0 sürümü:
+- Hunter eğrisi GPM araması içeren çevrimdışı IPC/UPC WSFU &amp; DFU armatür matrisi
+- FPS hız ısı çubukları &amp; Hazen-Williams yük kaybı scrubber\'ı içeren interaktif Kolon Telemetri Tuvali
+- PEX-A, PEX-B, Tip L/M Bakır &amp; CPVC boyutlandırma + DWV kolon önerisi
+- Android Paylaş Hedefi, Glance Ana Ekran Widget\'ı, CSV/metin/PDF metraj dışa aktarımı, yapay zeka taslak çıkarıcı ve isteğe bağlı Bulut Senkronizasyonu

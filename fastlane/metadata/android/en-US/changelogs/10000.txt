@@ -1,0 +1,5 @@
+Initial v1.0.0 release:
+- Offline IPC/UPC WSFU & DFU fixture matrix with Hunter's curve GPM lookup
+- Interactive Riser Telemetry Canvas with FPS velocity heat-bars & Hazen-Williams head-loss scrubber
+- PEX-A, PEX-B, Type L/M Copper & CPVC sizing + DWV stack recommendation
+- Android Share Target, Glance Home Widget, CSV/Text/PDF takeoff export, AI sketch extractor & optional Cloud Sync

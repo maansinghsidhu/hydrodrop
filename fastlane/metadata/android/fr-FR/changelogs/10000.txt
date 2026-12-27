@@ -1,0 +1,5 @@
+Version initiale v1.0.0 :
+- Matrice d'appareils WSFU et DFU IPC/UPC hors ligne avec recherche GPM de la courbe de Hunter.
+- Canevas de télémétrie de colonnes interactif avec barres thermiques de vitesse FPS et épurateur de perte de charge Hazen-Williams.
+- Dimensionnement PEX-A, PEX-B, Cuivre Type L/M & CPVC + recommandation de colonne DWV.
+- Android Share Target, widget d'écran d'accueil Glance, export de métré CSV/Texte/PDF, extracteur de croquis IA et synchronisation cloud optionnelle.

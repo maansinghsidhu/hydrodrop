@@ -1,0 +1,15 @@
+HydroDrop, tesisatçılar, MEP tahmincileri ve müfettişler için tasarlanmış çevrimdışı öncelikli bir hidrolik çalışma alanıdır.
+
+Hunter eğrisi talep dönüşümü (rezervuar ve yıkama valfi) ile IPC/UPC Su Besleme Armatür Üniteleri (WSFU) ve Drenaj Armatür Ünitelerini (DFU) hesaplayın, ardından PEX-A, PEX-B, Tip L/M Bakır ve CPVC üzerinde Hazen-Williams sürtünme kaybını, akış hızını (FPS), statik yük kazanç/kaybını ve artık PSI değerini doğrulayın.
+
+ÜCRETSİZ ÇEVRİMDIŞI ÇALIŞMA ALANI:
+- Lavabo, klozet, duş, bulaşık makinesi, çamaşır makinesi, bahçe musluğu, pisuvar ve yer sifonu için dokunmatik armatür matris tablosu
+- Renkli FPS hız erozyon uyarıları (5 ft/s sıcak, 8 ft/s soğuk) ve nominal boru scrubber\'ı içeren interaktif çoklu branşman kolon şeması tuvali
+- Tek bina yerel iş çizelgeleme, DWV kolon boyutlandırma ve tek dokunuşla metin/CSV metraj dışa aktarımı
+- CSV/metin armatür notlarını içe aktarmak için Android Paylaş Hedefi ve anında saha araması için Jetpack Glance Ana Ekran Widget\'ı
+
+HYDRODROP PRO:
+- Gemini 2.5 Flash tarafından desteklenen Yapay Zeka Tesisat Taslağı &amp; Şartname Sayfası Çıkarıcı
+- Markalı müfettiş onaylı PDF hidrolik hesaplama raporu dışa aktarımı
+- Tam PEX-A vs. Bakır karşılaştırma matrisi ve özel vana Cv ön ayarları
+- Sınırsız çoklu bina geçmişi ve isteğe bağlı çoklu cihaz Bulut Senkronizasyonu

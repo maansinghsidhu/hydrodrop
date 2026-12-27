@@ -1,0 +1,15 @@
+HydroDrop ist eine Offline-Hydraulik-Arbeitsbank für Installateure, TGA-Kalkulatoren und Prüfer.
+
+Berechnen Sie IPC/UPC Wasserversorgungs-Sanitäreinheiten (WSFU) und Abwasser-Sanitäreinheiten (DFU) mit der Hunter-Kurven-Bedarfsberechnung (Spülkasten und Druckspüler), und prüfen Sie Hazen-Williams-Reibungsverluste, Fließgeschwindigkeit (FPS), statische Druckgewinne/-verluste sowie den Restdruck (PSI) über PEX-A, PEX-B, Kupfer Typ L/M und CPVC.
+
+KOSTENLOSE OFFLINE-ARBEITSBANK:
+- Taktile Sanitäreinheiten-Matrix für Waschbecken, WCs, Duschen, Geschirrspüler, Waschmaschinen, Zapfstellen, Urinale und Bodenabläufe.
+- Interaktives Mehrstrang-Steigrohrschema-Canvas mit farbcodierten FPS-Geschwindigkeits-Erosionswarnungen (5 ft/s warm, 8 ft/s kalt) und Nennweiten-Scrubber.
+- Lokale Projektplanung für Einzelgebäude, DWV-Fallrohrdimensionierung und Ein-Tipp-Text/CSV-Massenermittlungsexport.
+- Android Share Target zum Importieren von CSV/Text-Sanitäreinheiten-Notizen und Jetpack Glance Home-Widget für die sofortige Feldbetrachtung.
+
+HYDRODROP PRO:
+- KI-Sanerskizzen- & Spezifikationsblatt-Extractor powered by Gemini 2.5 Flash.
+- Marken-Prüfer-bereites PDF-Hydraulikberechnungsblatt-Export.
+- Vollständige PEX-A vs. Kupfer Vergleichsmatrix und benutzerdefinierte Ventil-Cv-Voreinstellungen.
+- Unbegrenzte Mehrgebäude-Historie und optionale geräteübergreifende Cloud-Synchronisierung.

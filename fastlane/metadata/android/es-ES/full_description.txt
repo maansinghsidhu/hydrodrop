@@ -1,0 +1,15 @@
+HydroDrop es un banco de trabajo hidráulico fuera de línea para fontaneros, estimadores MEP e inspectores.
+
+Calcule Unidades de Fixture de Suministro de Agua (WSFU) IPC/UPC y Unidades de Fixture de Drenaje (DFU) con la conversión de demanda de la curva de Hunter (tanque de descarga y válvula de descarga), luego verifique la pérdida por fricción Hazen-Williams, velocidad de flujo (FPS), ganancia/pérdida de carga estática y PSI residual en PEX-A, PEX-B, Cobre Tipo L/M y CPVC.
+
+BANCO DE TRABAJO GRATUITO SIN CONEXIÓN:
+- Matriz táctil de accesorios para lavabos, inodoros, duchas, lavavajillas, lavadoras, llaves de manguera, urinarios y sumideros.
+- Lienzo esquemático interactivo de montantes multirramal con advertencias de erosión por velocidad FPS codificadas por colores (5 ft/s caliente, 8 ft/s fría) y depurador de tubería nominal.
+- Horario de trabajo local para un solo edificio, dimensionamiento de columnas DWV y exportación de metrado en texto/CSV de un solo toque.
+- Android Share Target para importar notas de accesorios CSV/text y Widget de pantalla de inicio Jetpack Glance para consultas instantáneas en campo.
+
+HYDRODROP PRO:
+- Extractor de bocetos de fontanería y hojas de especificaciones con IA impulsado por Gemini 2.5 Flash.
+- Exportación de hoja de cálculo hidráulica en PDF lista para inspector con marca.
+- Matriz completa de comparación PEX-A vs. Cobre y ajustes preestablecidos de válvula Cv.
+- Historial ilimitado de múltiples edificios y sincronización en la nube multidispositivo opcional.

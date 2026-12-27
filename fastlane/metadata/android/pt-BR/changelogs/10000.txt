@@ -1,0 +1,5 @@
+Versão inicial v1.0.0:
+- Matriz de peças WSFU e DFU IPC/UPC offline com busca de GPM pela curva de Hunter.
+- Tela de telemetria de colunas interativa com barras térmicas de velocidade FPS e depurador de perda de carga Hazen-Williams.
+- Dimensionamento de PEX-A, PEX-B, Cobre Tipo L/M e CPVC + recomendação de coluna DWV.
+- Android Share Target, Widget de Tela Inicial Glance, exportação de orçamento CSV/Texto/PDF, extrator de esboços por IA e sincronização em nuvem opcional.

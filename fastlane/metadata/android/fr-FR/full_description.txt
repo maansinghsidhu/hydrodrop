@@ -1,0 +1,15 @@
+HydroDrop est un établi hydraulique hors ligne pour plombiers, estimateurs MEP et inspecteurs.
+
+Calculez les unités d'appareils d'alimentation en eau (WSFU) IPC/UPC et les unités d'appareils de drainage (DFU) avec la conversion de demande de la courbe de Hunter (réservoir et robinet de chasse), puis vérifiez la perte de charge Hazen-Williams, la vitesse d'écoulement (FPS), le gain/la perte de charge statique et la PSI résiduelle sur PEX-A, PEX-B, Cuivre Type L/M et CPVC.
+
+ÉTABLI HORS LIGNE GRATUIT :
+- Matrice tactile d'appareils pour lavabos, WC, douches, lave-vaisselle, lave-linge, robinets de puisage, urinoirs et siphons de sol.
+- Canevas schématique interactif de colonnes multi-branches avec alertes d'érosion par vitesse FPS (5 ft/s chaud, 8 ft/s froid) et épurateur de diamètre nominal.
+- Historique de projets locaux pour un bâtiment unique, dimensionnement de colonnes DWV et export de métré texte/CSV en un tap.
+- Android Share Target pour importer des notes d'appareils CSV/texte et widget d'écran d'accueil Jetpack Glance pour consultation instantanée sur le terrain.
+
+HYDRODROP PRO :
+- Extracteur de croquis de plomberie et feuilles de spécifications par IA propulsé par Gemini 2.5 Flash.
+- Export de fiche de calcul hydraulique PDF de marque prête pour l'inspecteur.
+- Matrice complète de comparaison PEX-A vs. Cuivre et préréglages de vannes Cv.
+- Historique illimité de bâtiments multiples et synchronisation cloud multi-appareils optionnelle.

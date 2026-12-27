@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline" translatable="false">HydroDrop</string>
+    <string name="widget_name">محسب WSFU لبرنامج HydroDrop</string>
+    <string name="widget_description">بحث هيدروليكي فوري في الميدان لـ WSFU مقابل قطر الأنبوب</string>
+    <string name="widget_open_cta">فتح لوحة العمل</string>
+    <string name="shortcut_fixtures_short">مصفوفة التجهيزات</string>
+    <string name="shortcut_fixtures_long">فتح مصفوفة تجهيزات IPC/UPC</string>
+    <string name="shortcut_riser_short">لوحة الصاعد</string>
+    <string name="shortcut_riser_long">فتح لوحة فقدان الرأس للصاعد</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">التجهيزات</string>
+    <string name="tab_riser">الصاعد</string>
+    <string name="tab_compare">مقارنة</string>
+    <string name="tab_takeoff">الحصر</string>
+    <string name="badge_free">مجاني</string>
+    <string name="badge_pro">احترافي</string>
+    <string name="cd_settings">فتح الإعدادات</string>
+    <string name="cd_pro_upgrade">الترقية إلى النسخة الاحترافية</string>
+    <string name="cd_ai_extract">مستخرج الرسومات بالذكاء الاصطناعي</string>
+    <string name="cd_new_job">إنشاء مشروع جديد</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">تدفق الطلب</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">السرعة</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">الضغط المتبقي</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">آمن</string>
+    <string name="status_erosion_warn">سرعة عالية</string>
+    <string name="status_pressure_low">ضغط منخفض</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">نظام التغذية والفرع</string>
+    <string name="system_flush_tank">خزان الشطف (Flush Tank)</string>
+    <string name="system_flush_valve">صمام الشطف (Flush Valve)</string>
+    <string name="branch_cold">بارد (الحد الأقصى %1$s ft/s)</string>
+    <string name="branch_hot">ساخن (الحد الأقصى %1$s ft/s)</string>
+    <string name="branch_dwv">صرف الصحي DWV</string>
+    <string name="section_pipe_parameters">معلمات خط الأنابيب الهيدروليكي</string>
+    <string name="label_supply_psi">التغذية الثابتة (PSI)</string>
+    <string name="label_elevation_ft">زيادة الارتفاع (ft)</string>
+    <string name="label_length_ft">الطول المطور (ft)</string>
+    <string name="label_fitting_pct" formatted="false">نسبة القطع المساعدة (%)</string>
+    <string name="section_fixture_matrix">مصفوفة تجهيزات IPC/UPC</string>
+    <string name="action_reset_fixtures">مسح المصفوفة</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">تقليل %1$s</string>
+    <string name="cd_increment_fixture">زيادة %1$s</string>
+    <string name="empty_matrix_title">لم يتم تسجيل أي تجهيزات بعد</string>
+    <string name="empty_matrix_body">انقر على + في أي بلاطة تجهيز أعلاه أو استورد قائمة مشاريع لحساب WSFU و DFU والسرعة و PSI المتبقي.</string>
+    <string name="cta_load_sample_bath">تحميل عينة 2.5 حمام</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">حوض غسيل اليدين</string>
+    <string name="fix_wc_tank">مرحاض (بخزان)</string>
+    <string name="fix_wc_valve">مرحاض (بصمام شطف)</string>
+    <string name="fix_shower">رأس دش الاستحمام</string>
+    <string name="fix_kitchen_sink">حوض المطبخ</string>
+    <string name="fix_dishwasher">غسالة الأطباق</string>
+    <string name="fix_clothes_washer">غسالة الملابس</string>
+    <string name="fix_bathtub">حوض استحمام / كومبو</string>
+    <string name="fix_hose_bibb">صنبور الحديقة</string>
+    <string name="fix_urinal">مبولة (صمام شطف)</string>
+    <string name="fix_floor_drain">صرف الأرضية</string>
+    <string name="fix_laundry_tub">حوض الغسيل</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">مخطط الصاعد متعدد الفروع ومنظفة فقدان الرأس</string>
+    <string name="riser_canvas_subtitle">انقر أو اسحب أقطار الأنابيب الاسمية لفحص فقدان الاحتكاك بنظام Hazen-Williams وأشرطة حرارة السرعة FPS</string>
+    <string name="label_pipe_material">مادة الأنبوب</string>
+    <string name="label_nominal_size">القطر الاسمي: %1$s</string>
+    <string name="label_scrubber_hint">منظفة حجم الأنبوب الاسمي</string>
+    <string name="label_friction_loss">فقدان الاحتكاك: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">الرأس الثابت: %1$s PSI · التركيبات: مكافئ %2$s ft</string>
+    <string name="label_dwv_sizing">عمود DWV الموصى به: %1$s (الحد الأقصى %2$s DFU)</string>
+    <string name="riser_canvas_a11y">مخطط صاعد تفاعلي يوضح أنبوب اسمي %1$s بسرعة %2$s قدم في الثانية وضغط متبقي %3$s PSI</string>
+
+    <!-- Compare & Jobs Workbench -->
+    <string name="compare_matrix_title">مصفوفة مقارنة المواد</string>
+    <string name="compare_matrix_subtitle">تحجيم Hazen-Williams جنبًا إلى جنب لطلب %1$s GPM</string>
+    <string name="col_material">المادة</string>
+    <string name="col_rec_size">الحجم الموصى به</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">فقدان PSI</string>
+    <string name="pro_lock_compare">تفتح النسخة الاحترافية مصفوفة المواد الكاملة جنبًا إلى جنب وإعدادات صمام Cv المخصصة</string>
+    <string name="section_valve_presets">إعدادات الصمامات والتوصيلات Cv</string>
+    <string name="label_valve_cv">معامل تدفق الصمام (Cv): %1$s</string>
+    <string name="label_valve_drop">هبوط الضغط للصمام ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">سجل المباني والمشاريع</string>
+    <string name="action_save_job">حفظ المشروع الحالي</string>
+    <string name="action_delete_job">حذف المشروع</string>
+    <string name="label_job_name_hint">اسم المشروع / المبنى</string>
+    <string name="dialog_delete_title">حذف المشروع المحفوظ؟</string>
+    <string name="dialog_delete_body">إزالة %1$s من سجل المشاريع الهيدروليكية المحلية؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="action_confirm_delete">حذف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">ملخص حصر الأنابيب والقطع</string>
+    <string name="takeoff_pipe_line">الأنابيب الرئيسية والفرعية (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">الكوع المقدر: %1$d · التيات: %2$d · صمامات العزل: %3$d</string>
+    <string name="action_share_text">مشاركة ملخص النص</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_export_pdf">تقرير PDF للمفتش</string>
+    <string name="action_import_text">استيراد قائمة التجهيزات</string>
+    <string name="import_dialog_title">استيراد قائمة التجهيزات (CSV أو ملاحظات)</string>
+    <string name="import_dialog_hint">مثال: Lavatory x2, Toilet x2, Shower x1</string>
+    <string name="action_parse_import">تطبيق على المصفوفة</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">مستخرج رسومات وشروط السباكة بالذكاء الاصطناعي</string>
+    <string name="ai_section_subtitle">مدعوم بواسطة Firebase AI Logic (gemini-2.5-flash)</string>
+    <string name="ai_pick_image">مسح رسم دفتر الملاحظات ضوئيًا</string>
+    <string name="ai_run_audit">تشغيل تدقيق الضغط بالذكاء الاصطناعي</string>
+    <string name="ai_notes_hint">لصق ملاحظات المواصفات أو تفاصيل الصاعد الأيزومترية…</string>
+    <string name="ai_loading">جاري تحليل الرسم الهيدروليكي…</string>
+    <string name="ai_preview_badge">معاينة حتمية بدون اتصال</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash مباشر</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">الإعدادات ومزامنة السحابة</string>
+    <string name="setting_dynamic_color">لون Material You الديناميكي</string>
+    <string name="setting_dynamic_color_desc">استخدام لوحة خلفية الجهاز بدلاً من Telemetry Cobalt</string>
+    <string name="setting_pro_preview">معاينة تصحيح الأخطاء / النسخة الاحترافية التجريبية</string>
+    <string name="setting_pro_preview_desc">محاكاة فتح النسخة الاحترافية دون اتصال للتحقق من ضمان الجودة</string>
+    <string name="sync_section_title">مزامنة سحابة المشاريع عبر أجهزة متعددة</string>
+    <string name="sync_signed_out">وضع عدم الاتصال — سجل الدخول اختياريًا لنسخ المشاريع احتياطيًا عبر الأجهزة</string>
+    <string name="sync_signed_in">تم تسجيل الدخول باسم %1$s</string>
+    <string name="action_google_signin">تسجيل الدخول باستخدام Google</string>
+    <string name="action_sync_now">مزامنة المشاريع مع السحابة</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="sync_success">تمت مزامنة %1$d مشروع بنجاح إلى سحابة HydroDrop</string>
+    <string name="sync_unavailable">تتطلب مزامنة السحابة تكوين Firebase مباشر؛ يظل تخزين Room المحلي نشطًا.</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop الاحترافي</string>
+    <string name="paywall_subtitle">حزمة هيدروليكية تجارية لسباكين المحترفين ومقدري التكاليف</string>
+    <string name="paywall_feature_ai">مستخرج تجهيزات الرسومات وصفحات المواصفات بالذكاء الاصطناعي (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">تقرير حسابات هيدروليكية PDF جاهز للمفتش بعلامة تجارية</string>
+    <string name="paywall_feature_matrix">مصفوفة مقارنة PEX-A ضد النحاس وإعدادات صمام Cv المخصصة</string>
+    <string name="paywall_feature_sync">سجل مباني غير محدود ومزامنة سحابية</string>
+    <string name="plan_monthly">شهري</string>
+    <string name="plan_monthly_price">$4.99/شهر</string>
+    <string name="plan_yearly">سنوي · أفضل قيمة</string>
+    <string name="plan_yearly_price">$29.99/سنة</string>
+    <string name="plan_lifetime">فتح مدى الحياة</string>
+    <string name="plan_lifetime_price">$59.99</string>
+    <string name="action_subscribe">متابعة</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="billing_pending">عملية الشراء في انتظار تأكيد المتجر</string>
+    <string name="billing_active">HydroDrop الاحترافي نشط (%1$s)</string>
+    <string name="billing_offline_hint">فوترة متجر Google Play غير متوفرة في معاينة عدم الاتصال؛ استخدم معاينة النسخة الاحترافية في الإعدادات لاختبار سير العمل.</string>
+    <string name="privacy_policy_label">سياسة الخصوصية</string>
+    <string name="msg_exported_file">جاهز: %1$s</string>
+    <string name="msg_imported_count">تم استيراد %1$d إدخال تجهيز</string>
+    <string name="msg_error_prefix">تنبيه: %1$s</string>
+</resources>

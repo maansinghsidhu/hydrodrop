@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">配管・DFUサイザー</string>
+    <string name="widget_name">HydroDrop WSFUサイザー</string>
+    <string name="widget_description">即座に確認できるWSFU・配管口径水理検索</string>
+    <string name="widget_open_cta">ワークベンチを開く</string>
+    <string name="shortcut_fixtures_short">器具マトリックス</string>
+    <string name="shortcut_fixtures_long">IPC/UPC器具マトリックスを開く</string>
+    <string name="shortcut_riser_short">ライザーキャンバス</string>
+    <string name="shortcut_riser_long">損失キャンバスを開く</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">器具</string>
+    <string name="tab_riser">ライザー</string>
+    <string name="tab_compare">比較</string>
+    <string name="tab_takeoff">テイクオフ</string>
+    <string name="badge_free">無料</string>
+    <string name="badge_pro">PRO</string>
+    <string name="cd_settings">設定を開く</string>
+    <string name="cd_pro_upgrade">Proにアップグレード</string>
+    <string name="cd_ai_extract">AIスケッチ抽出</string>
+    <string name="cd_new_job">新規ジョブ作成</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">要求流量</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">流速</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">残存圧力</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">安全</string>
+    <string name="status_erosion_warn">高流速</string>
+    <string name="status_pressure_low">低圧</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">給水システム＆分岐</string>
+    <string name="system_flush_tank">フラッシュタンク</string>
+    <string name="system_flush_valve">フラッシュバルブ</string>
+    <string name="branch_cold">冷水 (最大 %1$s ft/s)</string>
+    <string name="branch_hot">温水 (最大 %1$s ft/s)</string>
+    <string name="branch_dwv">DWV排水</string>
+    <string name="section_pipe_parameters">配管パラメータ</string>
+    <string name="label_supply_psi">静水圧 (PSI)</string>
+    <string name="label_elevation_ft">高低差 (ft)</string>
+    <string name="label_length_ft">実配管長さ (ft)</string>
+    <string name="label_fitting_pct" formatted="false">継手許容差 (%)</string>
+    <string name="section_fixture_matrix">IPC/UPC器具マトリックス</string>
+    <string name="action_reset_fixtures">マトリックスをクリア</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">%1$sを減らす</string>
+    <string name="cd_increment_fixture">%1$sを増やす</string>
+    <string name="empty_matrix_title">器具が追加されていません</string>
+    <string name="empty_matrix_body">上のタイトルの＋をタップするかリストをインポートしてWSFU、DFU、流速、残存PSIを計算します。</string>
+    <string name="cta_load_sample_bath">2.5バスルーム例を読み込む</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">洗面台</string>
+    <string name="fix_wc_tank">水洗トイレ (タンク)</string>
+    <string name="fix_wc_valve">水洗トイレ (バルブ)</string>
+    <string name="fix_shower">シャワーヘッド</string>
+    <string name="fix_kitchen_sink">キッチンシンク</string>
+    <string name="fix_dishwasher">食洗機</string>
+    <string name="fix_clothes_washer">洗濯機</string>
+    <string name="fix_bathtub">浴槽 / コンボ</string>
+    <string name="fix_hose_bibb">散水栓</string>
+    <string name="fix_urinal">小便器 (フラッシュバルブ)</string>
+    <string name="fix_floor_drain">床排水</string>
+    <string name="fix_laundry_tub">洗濯用シンク</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">マルチブランチライザー図＆損失スクラバー</string>
+    <string name="riser_canvas_subtitle">公称口径をタップまたはドラッグしてハーゼン・ウィリアムズ損失とFPS流速を確認</string>
+    <string name="label_pipe_material">配管材質</string>
+    <string name="label_nominal_size">公称口径: %1$s</string>
+    <string name="label_scrubber_hint">口径スクラバー</string>
+    <string name="label_friction_loss">摩擦損失: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">静水圧頭: %1$s PSI · 継手: %2$s ft相当</string>
+    <string name="label_dwv_sizing">推奨DWVスタック: %1$s (最大 %2$s DFU)</string>
+    <string name="riser_canvas_a11y">公称口径 %1$s、流速 %2$s ft/s、残存圧力 %3$s PSIのインタラクティブライザー図</string>
+    <string name="compare_matrix_title">配管材質比較マトリックス</string>
+    <string name="compare_matrix_subtitle">需要流量 %1$s GPM に対するハーゼン・ウィリアムズ比較</string>
+    <string name="col_material">材質</string>
+    <string name="col_rec_size">推奨口径</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">損失 PSI</string>
+    <string name="pro_lock_compare">Pro版で全材質比較マトリックスとカスタムバルブCvプリセットを解除</string>
+    <string name="section_valve_presets">バルブ・継手 Cv プリセット</string>
+    <string name="label_valve_cv">バルブ流量係数 (Cv): %1$s</string>
+    <string name="label_valve_drop">バルブ ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">建物・ジョブ履歴</string>
+    <string name="action_save_job">現在のジョブを保存</string>
+    <string name="action_delete_job">ジョブを削除</string>
+    <string name="label_job_name_hint">ジョブ / 建物名</string>
+    <string name="dialog_delete_title">保存されたジョブを削除しますか？</string>
+    <string name="dialog_delete_body">%1$s をローカル履歴から削除しますか？この操作は元に戻せません。</string>
+    <string name="action_confirm_delete">削除</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">配管・継手テイクオフ概要</string>
+    <string name="takeoff_pipe_line">主管・分岐管 (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">推定エルボ: %1$d · ティー: %2$d · 止水栓: %3$d</string>
+    <string name="action_share_text">テキスト概要を共有</string>
+    <string name="action_export_csv">CSV出力</string>
+    <string name="action_export_pdf">検査員用PDFシート</string>
+    <string name="action_import_text">器具リストをインポート</string>
+    <string name="import_dialog_title">器具リストをインポート (CSVまたはメモ)</string>
+    <string name="import_dialog_hint">例: 洗面台 x2, トイレ x2, シャワー x1</string>
+    <string name="action_parse_import">マトリックスに適用</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">AI配管スケッチ＆仕様抽出</string>
+    <string name="ai_section_subtitle">Firebase AI Logic (gemini-2.5-flash) 搭載</string>
+    <string name="ai_pick_image">メモ帳スケッチをスキャン</string>
+    <string name="ai_run_audit">AI圧力診断を実行</string>
+    <string name="ai_notes_hint">仕様メモやライザー詳細を貼り付け...</string>
+    <string name="ai_loading">油圧スケッチを解析中...</string>
+    <string name="ai_preview_badge">オフライン決定論的プレビュー</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">設定＆クラウド同期</string>
+    <string name="setting_dynamic_color">Material Youダイナミックカラー</string>
+    <string name="setting_dynamic_color_desc">テレメトリーコバルトの代わりに壁紙パレットを使用</string>
+    <string name="setting_pro_preview">デバッグ / Proプレビューテスト</string>
+    <string name="setting_pro_preview_desc">QA確認用にProアンロックをオフラインシミュレート</string>
+    <string name="sync_section_title">マルチデバイスジョブクラウド同期</string>
+    <string name="sync_signed_out">オフラインモード — デバイス間でジョブをバックアップするには任意でサインイン</string>
+    <string name="sync_signed_in">%1$s としてサインイン中</string>
+    <string name="action_google_signin">Googleでサインイン</string>
+    <string name="action_sync_now">クラウドにジョブを同期</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="sync_success">%1$d 件のジョブをHydroDropクラウドに同期しました</string>
+    <string name="sync_unavailable">クラウド同期にはFirebase設定が必要です。ローカルRoomストレージは引き続き有効です。</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">熟練配管工・積算士向けの商用水理スイート</string>
+    <string name="paywall_feature_ai">AIスケッチ＆仕様書器具抽出機能 (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">検査員向けブランドPDF計算書出力</string>
+    <string name="paywall_feature_matrix">PEX-A vs 銅管比較マトリックス＆バルブCvプリセット</string>
+    <string name="paywall_feature_sync">無制限のマルチビル履歴＆クラウド同期</string>
+    <string name="plan_monthly">月額</string>
+    <string name="plan_monthly_price">¥790/月</string>
+    <string name="plan_yearly">年間 · お得</string>
+    <string name="plan_yearly_price">¥4,800/年</string>
+    <string name="plan_lifetime">買い切り</string>
+    <string name="plan_lifetime_price">¥9,800</string>
+    <string name="action_subscribe">続ける</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="billing_pending">ストアの確認待ち</string>
+    <string name="billing_active">HydroDrop Pro アクティブ (%1$s)</string>
+    <string name="billing_offline_hint">オフラインではGoogle Play Billingを利用できません。設定のProプレビューをご利用ください。</string>
+    <string name="privacy_policy_label">プライバシーポリシー</string>
+    <string name="msg_exported_file">準備完了: %1$s</string>
+    <string name="msg_imported_count">%1$d 件の器具エントリをインポートしました</string>
+    <string name="msg_error_prefix">通知: %1$s</string>
+</resources>

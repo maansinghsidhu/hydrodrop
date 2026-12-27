@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">배관 및 DFU 사이저</string>
+    <string name="widget_name">HydroDrop WSFU 사이저</string>
+    <string name="widget_description">즉시 확인 가능한 WSFU 및 배관 구경 수리 조회</string>
+    <string name="widget_open_cta">워크벤치 열기</string>
+    <string name="shortcut_fixtures_short">기구 매트릭스</string>
+    <string name="shortcut_fixtures_long">IPC/UPC 기구 매트릭스 열기</string>
+    <string name="shortcut_riser_short">라이저 캔버스</string>
+    <string name="shortcut_riser_long">손실 캔버스 열기</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">기구</string>
+    <string name="tab_riser">라이저</string>
+    <string name="tab_compare">비교</string>
+    <string name="tab_takeoff">테이크오프</string>
+    <string name="badge_free">무료</string>
+    <string name="badge_pro">PRO</string>
+    <string name="cd_settings">설정 열기</string>
+    <string name="cd_pro_upgrade">Pro로 업그레이드</string>
+    <string name="cd_ai_extract">AI 스케치 추출기</string>
+    <string name="cd_new_job">새 작업 생성</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">요구 유량</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">유속</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">잔류 압력</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">안전</string>
+    <string name="status_erosion_warn">고유속</string>
+    <string name="status_pressure_low">저압</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">급수 시스템 및 분기</string>
+    <string name="system_flush_tank">플러시 탱크</string>
+    <string name="system_flush_valve">플러시 밸브</string>
+    <string name="branch_cold">냉수 (최대 %1$s ft/s)</string>
+    <string name="branch_hot">온수 (최대 %1$s ft/s)</string>
+    <string name="branch_dwv">DWV 배수</string>
+    <string name="section_pipe_parameters">배관 매개변수</string>
+    <string name="label_supply_psi">정수압 (PSI)</string>
+    <string name="label_elevation_ft">양정 (ft)</string>
+    <string name="label_length_ft">실제 배관 길이 (ft)</string>
+    <string name="label_fitting_pct" formatted="false">부속 허용 오차 (%)</string>
+    <string name="section_fixture_matrix">IPC/UPC 기구 매트릭스</string>
+    <string name="action_reset_fixtures">매트릭스 초기화</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">%1$s 감소</string>
+    <string name="cd_increment_fixture">%1$s 증가</string>
+    <string name="empty_matrix_title">추가된 기구가 없습니다</string>
+    <string name="empty_matrix_body">위의 기구 타일에서 ＋를 누르거나 목록을 가져와서 WSFU, DFU, 유속, 잔류 PSI를 계산하세요.</string>
+    <string name="cta_load_sample_bath">2.5 욕실 예시 로드</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">세면대</string>
+    <string name="fix_wc_tank">수세식 변기 (탱크)</string>
+    <string name="fix_wc_valve">수세식 변기 (밸브)</string>
+    <string name="fix_shower">샤워 헤드</string>
+    <string name="fix_kitchen_sink">싱크대</string>
+    <string name="fix_dishwasher">식기세척기</string>
+    <string name="fix_clothes_washer">세탁기</string>
+    <string name="fix_bathtub">욕조 / 콤보</string>
+    <string name="fix_hose_bibb">호스 밸브</string>
+    <string name="fix_urinal">소변기 (플러시 밸브)</string>
+    <string name="fix_floor_drain">바닥 배수</string>
+    <string name="fix_laundry_tub">세탁 싱크</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">다중 분기 라이저 도면 및 손실 스크러버</string>
+    <string name="riser_canvas_subtitle">공칭 구경을 탭하거나 드래그하여 하젠-윌리엄스 손실 및 FPS 유속 확인</string>
+    <string name="label_pipe_material">배관 재질</string>
+    <string name="label_nominal_size">공칭 직경: %1$s</string>
+    <string name="label_scrubber_hint">공칭 구경 조절</string>
+    <string name="label_friction_loss">마찰 손실: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">정수압 머리: %1$s PSI · 부속: %2$s ft 상당</string>
+    <string name="label_dwv_sizing">추천 DWV 스택: %1$s (최대 %2$s DFU)</string>
+    <string name="riser_canvas_a11y">공칭 구경 %1$s, 유속 초당 %2$s 피트, 잔류 압력 %3$s PSI의 대화형 라이저 도면</string>
+    <string name="compare_matrix_title">배관 재질 비교 매트릭스</string>
+    <string name="compare_matrix_subtitle">%1$s GPM 수요에 대한 하젠-윌리엄스 병렬 사이징</string>
+    <string name="col_material">재질</string>
+    <string name="col_rec_size">권장 구경</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">손실 PSI</string>
+    <string name="pro_lock_compare">Pro에서 전체 재질 비교 매트릭스 및 맞춤 밸브 Cv 프리셋 잠금 해제</string>
+    <string name="section_valve_presets">밸브 및 부속 Cv 프리셋</string>
+    <string name="label_valve_cv">밸브 유량 계수 (Cv): %1$s</string>
+    <string name="label_valve_drop">밸브 ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">건물 및 작업 기록</string>
+    <string name="action_save_job">현재 작업 저장</string>
+    <string name="action_delete_job">작업 삭제</string>
+    <string name="label_job_name_hint">작업 / 건물 이름</string>
+    <string name="dialog_delete_title">저장된 작업을 삭제하시겠습니까?</string>
+    <string name="dialog_delete_body">로컬 작업 기록에서 %1$s을(를) 제거하시겠습니까? 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="action_confirm_delete">삭제</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_save">저장</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">배관 및 부속 테이크오프 요약</string>
+    <string name="takeoff_pipe_line">주관 및 분기 배관 (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">예상 엘보: %1$d · 티: %2$d · 차단 밸브: %3$d</string>
+    <string name="action_share_text">텍스트 요약 공유</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="action_export_pdf">검사관용 PDF 시트</string>
+    <string name="action_import_text">기구 목록 가져오기</string>
+    <string name="import_dialog_title">기구 목록 가져오기 (CSV 또는 메모)</string>
+    <string name="import_dialog_hint">예: 세면대 x2, 변기 x2, 샤워기 x1</string>
+    <string name="action_parse_import">매트릭스에 적용</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">AI 배관 스케치 및 사양 추출기</string>
+    <string name="ai_section_subtitle">Firebase AI Logic (gemini-2.5-flash) 구동</string>
+    <string name="ai_pick_image">메모장 스케치 스캔</string>
+    <string name="ai_run_audit">AI 압력 감사 실행</string>
+    <string name="ai_notes_hint">사양 메모나 라이저 세부 정보를 붙여넣으세요...</string>
+    <string name="ai_loading">유압 스케치 분석 중...</string>
+    <string name="ai_preview_badge">오프라인 결정론적 미리보기</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 라이브</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">설정 및 클라우드 동기화</string>
+    <string name="setting_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="setting_dynamic_color_desc">텔레메트리 코발트 대신 배경화면 팔레트 사용</string>
+    <string name="setting_pro_preview">디버그 / Pro 미리보기 테스트</string>
+    <string name="setting_pro_preview_desc">QA 검증을 위해 오프라인으로 Pro 잠금 해제 시뮬레이션</string>
+    <string name="sync_section_title">멀티 디바이스 작업 클라우드 동기화</string>
+    <string name="sync_signed_out">오프라인 모드 — 기기 간에 작업을 백업하려면 선택적으로 로그인하세요</string>
+    <string name="sync_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="action_google_signin">Google로 로그인</string>
+    <string name="action_sync_now">클라우드에 작업 동기화</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="sync_success">%1$d개의 작업을 HydroDrop 클라우드에 동기화했습니다</string>
+    <string name="sync_unavailable">클라우드 동기화에는 Firebase 설정이 필요하며, 로컬 Room 스토리지인 활성 상태로 유지됩니다.</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">숙련된 배관공 및 적산사를 위한 상용 유압 스위트</string>
+    <string name="paywall_feature_ai">AI 스케치 및 사양서 기구 추출기 (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">검사관용 브랜드 PDF 계산서 시트</string>
+    <string name="paywall_feature_matrix">PEX-A vs 동관 비교 매트릭스 및 밸브 Cv 프리셋</string>
+    <string name="paywall_feature_sync">무제한 멀티 빌딩 기록 및 클라우드 동기화</string>
+    <string name="plan_monthly">월간</string>
+    <string name="plan_monthly_price">₩6,500/월</string>
+    <string name="plan_yearly">연간 · 최고의 가치</string>
+    <string name="plan_yearly_price">₩39,000/년</string>
+    <string name="plan_lifetime">평생 소장</string>
+    <string name="plan_lifetime_price">₩79,000</string>
+    <string name="action_subscribe">계속</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="billing_pending">스토어 승인 대기 중</string>
+    <string name="billing_active">HydroDrop Pro 활성화됨 (%1$s)</string>
+    <string name="billing_offline_hint">오프라인에서는 Google Play Billing을 사용할 수 없습니다. 설정의 Pro 미리보기를 사용하여 기능을 테스트하세요.</string>
+    <string name="privacy_policy_label">개인정보 처리방침</string>
+    <string name="msg_exported_file">준비됨: %1$s</string>
+    <string name="msg_imported_count">%1$d개의 기구 항목을 가져왔습니다</string>
+    <string name="msg_error_prefix">알림: %1$s</string>
+</resources>

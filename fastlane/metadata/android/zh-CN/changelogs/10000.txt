@@ -1,0 +1,5 @@
+初始版本 v1.0.0：
+- 具备亨特曲线 GPM 查询功能的离线 IPC/UPC WSFU & DFU 器具矩阵
+- 带有 FPS 流速热力条 & 哈森-威廉姆斯摩阻损失调节器的立管遥测画布
+- PEX-A、PEX-B、L/M型铜管 & CPVC 尺寸计算 + DWV 立管推荐
+- Android 共享目标、Glance 主屏幕小组件、CSV/文本/PDF 导出、AI 草图提取及云端同步

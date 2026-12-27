@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">管道与 DFU 计算器</string>
+    <string name="widget_name">HydroDrop WSFU 计算器</string>
+    <string name="widget_description">即时现场 WSFU 至管道口径水力速查</string>
+    <string name="widget_open_cta">打开工作台</string>
+    <string name="shortcut_fixtures_short">器具矩阵</string>
+    <string name="shortcut_fixtures_long">打开 IPC/UPC 器具矩阵</string>
+    <string name="shortcut_riser_short">立管画布</string>
+    <string name="shortcut_riser_long">打开立管摩阻画布</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">器具</string>
+    <string name="tab_riser">立管</string>
+    <string name="tab_compare">对比</string>
+    <string name="tab_takeoff">料单</string>
+    <string name="badge_free">免费</string>
+    <string name="badge_pro">PRO</string>
+    <string name="cd_settings">打开设置</string>
+    <string name="cd_pro_upgrade">升级到 Pro</string>
+    <string name="cd_ai_extract">AI 草图提取器</string>
+    <string name="cd_new_job">新建工程</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">需求流量</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">流速</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">残余压力</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">安全</string>
+    <string name="status_erosion_warn">流速偏高</string>
+    <string name="status_pressure_low">压力偏低</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">给水系统与分支</string>
+    <string name="system_flush_tank">冲洗水箱</string>
+    <string name="system_flush_valve">冲洗阀</string>
+    <string name="branch_cold">冷水 (最大 %1$s ft/s)</string>
+    <string name="branch_hot">热水 (最大 %1$s ft/s)</string>
+    <string name="branch_dwv">DWV 排水</string>
+    <string name="section_pipe_parameters">水力管线参数</string>
+    <string name="label_supply_psi">静态供水 (PSI)</string>
+    <string name="label_elevation_ft">高程差 (ft)</string>
+    <string name="label_length_ft">计算管长 (ft)</string>
+    <string name="label_fitting_pct" formatted="false">管件折算率 (%)</string>
+    <string name="section_fixture_matrix">IPC/UPC 器具矩阵</string>
+    <string name="action_reset_fixtures">清空矩阵</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">减少 %1$s</string>
+    <string name="cd_increment_fixture">增加 %1$s</string>
+    <string name="empty_matrix_title">尚未统计器具</string>
+    <string name="empty_matrix_body">点击上方任一器具磁贴上的 ＋ 或导入工程清单，以计算 WSFU、DFU、流速和残余 PSI。</string>
+    <string name="cta_load_sample_bath">加载 2.5 卫示例</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">洗手盆</string>
+    <string name="fix_wc_tank">座便器 (水箱)</string>
+    <string name="fix_wc_valve">座便器 (冲洗阀)</string>
+    <string name="fix_shower">淋浴喷头</string>
+    <string name="fix_kitchen_sink">厨房洗菜盆</string>
+    <string name="fix_dishwasher">洗碗机</string>
+    <string name="fix_clothes_washer">洗衣机</string>
+    <string name="fix_bathtub">浴缸 / 组合</string>
+    <string name="fix_hose_bibb">户外水嘴</string>
+    <string name="fix_urinal">小便器 (冲洗阀)</string>
+    <string name="fix_floor_drain">地漏</string>
+    <string name="fix_laundry_tub">洗衣盆</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">多分支立管原理图与摩阻调节器</string>
+    <string name="riser_canvas_subtitle">点击或拖动公称管径以检查哈森-威廉姆斯摩阻损失和 FPS 流速热力条</string>
+    <string name="label_pipe_material">管道材质</string>
+    <string name="label_nominal_size">公称口径: %1$s</string>
+    <string name="label_scrubber_hint">调节公称管径</string>
+    <string name="label_friction_loss">摩阻损失: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">静态压头: %1$s PSI · 管件: %2$s ft 当量</string>
+    <string name="label_dwv_sizing">推荐 DWV 立管: %1$s (最大 %2$s DFU)</string>
+    <string name="riser_canvas_a11y">交互式立管原理图，显示 %1$s 公称管径、流速 %2$s ft/s、残余压差 %3$s PSI</string>
+    <string name="compare_matrix_title">管材对比矩阵</string>
+    <string name="compare_matrix_subtitle">针对 %1$s GPM 需水量的哈森-威廉姆斯并列选型</string>
+    <string name="col_material">管材</string>
+    <string name="col_rec_size">推荐管径</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">压损 PSI</string>
+    <string name="pro_lock_compare">Pro 解锁完整管材对比矩阵及自定义阀门 Cv 预设</string>
+    <string name="section_valve_presets">阀门与管件 Cv 预设</string>
+    <string name="label_valve_cv">阀门流量系数 (Cv): %1$s</string>
+    <string name="label_valve_drop">阀门 ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">建筑与工程历史</string>
+    <string name="action_save_job">保存当前工程</string>
+    <string name="action_delete_job">删除工程</string>
+    <string name="label_job_name_hint">工程 / 建筑名称</string>
+    <string name="dialog_delete_title">删除已保存的工程？</string>
+    <string name="dialog_delete_body">是否从本地水力工程历史中移除 %1$s？此操作无法撤销。</string>
+    <string name="action_confirm_delete">删除</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">管道与管件料单汇总</string>
+    <string name="takeoff_pipe_line">主干与分支管道 (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">预估弯头: %1$d · 三通: %2$d · 截止阀: %3$d</string>
+    <string name="action_share_text">分享文本汇总</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="action_export_pdf">检查员 PDF 计算表</string>
+    <string name="action_import_text">导入器具清单</string>
+    <string name="import_dialog_title">导入器具清单 (CSV 或备忘录)</string>
+    <string name="import_dialog_hint">示例: Lavatory x2, Toilet x2, Shower x1</string>
+    <string name="action_parse_import">应用到矩阵</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">AI 水暖草图与规格智能提取器</string>
+    <string name="ai_section_subtitle">由 Firebase AI Logic (gemini-2.5-flash) 驱动</string>
+    <string name="ai_pick_image">扫描记事本草图</string>
+    <string name="ai_run_audit">运行 AI 压力审核</string>
+    <string name="ai_notes_hint">粘贴规格备忘录或立管轴测细节...</string>
+    <string name="ai_loading">正在分析水力草图...</string>
+    <string name="ai_preview_badge">离线确定性预览</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 实时</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">设置与云端同步</string>
+    <string name="setting_dynamic_color">Material You 动态色彩</string>
+    <string name="setting_dynamic_color_desc">使用壁纸调色板替代遥测钴蓝</string>
+    <string name="setting_pro_preview">调试 / 测试 Pro 预览</string>
+    <string name="setting_pro_preview_desc">离线模拟解锁 Pro 以进行 QA 验证</string>
+    <string name="sync_section_title">多设备工程云端同步</string>
+    <string name="sync_signed_out">离线模式 — 可选登录以在多设备间备份工程</string>
+    <string name="sync_signed_in">已登录为 %1$s</string>
+    <string name="action_google_signin">使用 Google 登录</string>
+    <string name="action_sync_now">同步工程至云端</string>
+    <string name="action_sign_out">退出登录</string>
+    <string name="sync_success">已将 %1$d 个工程同步至 HydroDrop 云端</string>
+    <string name="sync_unavailable">云端同步需要配置 Firebase；本地 Room 存储保持激活状态。</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">专为资深水暖工与造价师打造的商用水力套件</string>
+    <string name="paywall_feature_ai">AI 草图与规格书器具提取器 (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">检查员专用品牌化 PDF 计算表</string>
+    <string name="paywall_feature_matrix">PEX-A 与铜管对比矩阵及阀门 Cv 预设</string>
+    <string name="paywall_feature_sync">无限制多建筑历史记录与云端同步</string>
+    <string name="plan_monthly">月度订阅</string>
+    <string name="plan_monthly_price">¥38.00/月</string>
+    <string name="plan_yearly">年度订阅 · 超值</string>
+    <string name="plan_yearly_price">¥228.00/年</string>
+    <string name="plan_lifetime">永久买断</string>
+    <string name="plan_lifetime_price">¥388.00</string>
+    <string name="action_subscribe">继续</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="billing_pending">购买正在等待应用商店确认</string>
+    <string name="billing_active">HydroDrop Pro 已激活 (%1$s)</string>
+    <string name="billing_offline_hint">Google Play 计费在离线状态下不可用；请使用设置中的 Pro 预览测试功能。</string>
+    <string name="privacy_policy_label">隐私政策</string>
+    <string name="msg_exported_file">就绪: %1$s</string>
+    <string name="msg_imported_count">已导入 %1$d 项器具条目</string>
+    <string name="msg_error_prefix">通知: %1$s</string>
+</resources>

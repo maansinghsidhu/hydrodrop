@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">सटीक पाइप और DFU साइज़र</string>
+    <string name="widget_name">HydroDrop WSFU साइज़र</string>
+    <string name="widget_description">तत्काल फील्ड WSFU से पाइप व्यास हाइड्रोलिक लुकअप</string>
+    <string name="widget_open_cta">वर्कबेंच खोलें</string>
+    <string name="shortcut_fixtures_short">फिक्स्चर मैट्रिक्स</string>
+    <string name="shortcut_fixtures_long">IPC/UPC फिक्स्चर मैट्रिक्स खोलें</string>
+    <string name="shortcut_riser_short">राइज़र कैनवास</string>
+    <string name="shortcut_riser_long">राइज़र हेड-लॉस कैनवास खोलें</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">फिक्स्चर</string>
+    <string name="tab_riser">राइज़र</string>
+    <string name="tab_compare">तुलना करें</string>
+    <string name="tab_takeoff">टेकऑफ़</string>
+    <string name="badge_free">मुफ़्त</string>
+    <string name="badge_pro">प्रो</string>
+    <string name="cd_settings">सेटिंग्स खोलें</string>
+    <string name="cd_pro_upgrade">प्रो में अपग्रेड करें</string>
+    <string name="cd_ai_extract">AI स्केच एक्सट्रैक्टर</string>
+    <string name="cd_new_job">नया जॉब बनाएं</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">मांग प्रवाह</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">वेग</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">अवशिष्ट</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">सुरक्षित</string>
+    <string name="status_erosion_warn">उच्च FPS</string>
+    <string name="status_pressure_low">कम PSI</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">आपूर्ति प्रणाली और शाखा</string>
+    <string name="system_flush_tank">फ्लश टैंक</string>
+    <string name="system_flush_valve">फ्लश वाल्व</string>
+    <string name="branch_cold">ठंडा (%1$s ft/s अधिकतम)</string>
+    <string name="branch_hot">गर्म (%1$s ft/s अधिकतम)</string>
+    <string name="branch_dwv">DWV ड्रेन</string>
+    <string name="section_pipe_parameters">हाइड्रोलिक लाइन पैरामीटर</string>
+    <string name="label_supply_psi">स्थिर आपूर्ति (PSI)</string>
+    <string name="label_elevation_ft">ऊंचाई वृद्धि (ft)</string>
+    <string name="label_length_ft">विकसित लंबाई (ft)</string>
+    <string name="label_fitting_pct" formatted="false">फिक्सिंग भत्ता (%)</string>
+    <string name="section_fixture_matrix">IPC/UPC फिक्स्चर मैट्रिक्स</string>
+    <string name="action_reset_fixtures">मैट्रिक्स साफ़ करें</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">%1$s घटाएं</string>
+    <string name="cd_increment_fixture">%1$s बढ़ाएं</string>
+    <string name="empty_matrix_title">अभी तक कोई फिक्स्चर दर्ज नहीं है</string>
+    <string name="empty_matrix_body">WSFU, DFU, वेग और अवशिष्ट PSI की गणना करने के लिए ऊपर किसी भी फिक्स्चर टाइल पर + टैप करें या जॉब सूची आयात करें।</string>
+    <string name="cta_load_sample_bath">2.5-बाथ सैंपल लोड करें</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">बेसिन सिंक</string>
+    <string name="fix_wc_tank">वॉटर क्लोजेट (टैंक)</string>
+    <string name="fix_wc_valve">वॉटर क्लोजेट (वाल्व)</string>
+    <string name="fix_shower">शॉवर हेड</string>
+    <string name="fix_kitchen_sink">रसोई सिंक</string>
+    <string name="fix_dishwasher">डिशवॉशर</string>
+    <string name="fix_clothes_washer">कपड़े धोने की मशीन</string>
+    <string name="fix_bathtub">बाथटब / कॉम्बो</string>
+    <string name="fix_hose_bibb">होस बिब</string>
+    <string name="fix_urinal">यूरिनल (फ्लश वाल्व)</string>
+    <string name="fix_floor_drain">फ्लोर ड्रेन</string>
+    <string name="fix_laundry_tub">लॉन्ड्री ट्रे</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">मल्टी-ब्रांच राइज़र आरेख और हेड-लॉस स्क्रबर</string>
+    <string name="riser_canvas_subtitle">हेजें-विलियम्स घर्षण हानि और FPS वेग हीट-बार का निरीक्षण करने के लिए नाममात्र पाइप आकार को टैप या खींचें</string>
+    <string name="label_pipe_material">पाइप सामग्री</string>
+    <string name="label_nominal_size">नाममात्र व्यास: %1$s</string>
+    <string name="label_scrubber_hint">नाममात्र पाइप आकार स्क्रबर</string>
+    <string name="label_friction_loss">घर्षण हानि: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">स्थिर हेड: %1$s PSI · फिटिंग: %2$s ft समतुल्य</string>
+    <string name="label_dwv_sizing">अनुशंसित DWV स्टैक: %1$s (अधिकतम %2$s DFU)</string>
+    <string name="riser_canvas_a11y">इंटरैक्टिव राइज़र आरेख जिसमें %1$s नाममात्र पाइप %2$s फीट प्रति सेकंड और %3$s PSI अवशिष्ट पर है</string>
+
+    <!-- Compare & Jobs Workbench -->
+    <string name="compare_matrix_title">सामग्री तुलना मैट्रिक्स</string>
+    <string name="compare_matrix_subtitle">%1$s GPM मांग के लिए साइड-बाय-साइड हेजें-विलियम्स साइज़िंग</string>
+    <string name="col_material">सामग्री</string>
+    <string name="col_rec_size">अनुशंसित साइज़</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">हानि PSI</string>
+    <string name="pro_lock_compare">प्रो पूर्ण साइड-बाय-साइड सामग्री मैट्रिक्स और कस्टम Cv वाल्व प्रीसेट अनलॉक करता है</string>
+    <string name="section_valve_presets">वाल्व और फिटिंग Cv प्रीसेट</string>
+    <string name="label_valve_cv">वाल्व फ्लो गुणांक (Cv): %1$s</string>
+    <string name="label_valve_drop">वाल्व ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">बिल्डिंग और जॉब इतिहास</string>
+    <string name="action_save_job">वर्तमान जॉब सहेजें</string>
+    <string name="action_delete_job">जॉब हटाएं</string>
+    <string name="label_job_name_hint">जॉब / बिल्डिंग का नाम</string>
+    <string name="dialog_delete_title">सहेजा गया जॉब हटाएं?</string>
+    <string name="dialog_delete_body">स्थानीय हाइड्रोलिक जॉब इतिहास से %1$s हटाएं? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="action_confirm_delete">हटाएं</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_save">सहेजें</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">पाइप और फिटिंग टेकऑफ़ सारांश</string>
+    <string name="takeoff_pipe_line">मुख्य और शाखा पाइप (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">अनुमानित एल्बो: %1$d · टी: %2$d · आइसोलेशन वाल्व: %3$d</string>
+    <string name="action_share_text">पाठ सारांश साझा करें</string>
+    <string name="action_export_csv">CSV निर्यात करें</string>
+    <string name="action_export_pdf">इंस्पेक्टर PDF शीट</string>
+    <string name="action_import_text">फिक्स्चर सूची आयात करें</string>
+    <string name="import_dialog_title">फिक्स्चर सूची आयात करें (CSV या नोट्स)</string>
+    <string name="import_dialog_hint">उदाहरण: Lavatory x2, Toilet x2, Shower x1</string>
+    <string name="action_parse_import">मैट्रिक्स पर लागू करें</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">AI प्लंबिंग स्केच और स्पेसिफिकेशन एक्सट्रैक्टर</string>
+    <string name="ai_section_subtitle">Firebase AI लॉजिक (gemini-2.5-flash) द्वारा संचालित</string>
+    <string name="ai_pick_image">नोटपैड स्केच स्कैन करें</string>
+    <string name="ai_run_audit">AI प्रेशर ऑडिट चलाएं</string>
+    <string name="ai_notes_hint">विशिष्ट नोट्स या आइसोमेट्रिक राइज़र विवरण पेस्ट करें…</string>
+    <string name="ai_loading">हाइड्रोलिक स्केच का विश्लेषण किया जा रहा है…</string>
+    <string name="ai_preview_badge">ऑफ़लाइन Deterministic पूर्वावलोकन</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash लाइव</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">सेटिंग्स और क्लाउड सिंक</string>
+    <string name="setting_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="setting_dynamic_color_desc">Telemetry Cobalt के बजाय डिवाइस वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="setting_pro_preview">डिबग / टेस्ट प्रो पूर्वावलोकन</string>
+    <string name="setting_pro_preview_desc">QA सत्यापन के लिए ऑफ़लाइन प्रो अनलॉक का अनुकरण करें</string>
+    <string name="sync_section_title">मल्टी-डिफ़ाइस जॉब क्लाउड सिंक</string>
+    <string name="sync_signed_out">ऑफ़लाइन मोड — उपकरणों में जॉब बैकअप के लिए वैकल्पिक रूप से साइन इन करें</string>
+    <string name="sync_signed_in">%1$s के रूप में साइन इन हैं</string>
+    <string name="action_google_signin">Google के साथ साइन इन करें</string>
+    <string name="action_sync_now">क्लाउड पर जॉब सिंक करें</string>
+    <string name="action_sign_out">साइन आउट करें</string>
+    <string name="sync_success">HydroDrop क्लाउड पर %1$d जॉब सिंक किए गए</string>
+    <string name="sync_unavailable">क्लाउड सिंक के लिए लाइव Firebase कॉन्फ़िगरेशन आवश्यक है; स्थानीय Room स्टोरेज सक्रिय रहता है।</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">मास्टर प्लंबर और Estimators के लिए कमर्शियल हाइड्रोलिक सुइट</string>
+    <string name="paywall_feature_ai">AI स्केच और स्पेसिफिकेशन-शीट फिक्स्चर एक्सट्रैक्टर (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">ब्रांडेड इंस्पेक्टर-तैयार PDF हाइड्रोलिक गणना शीट</string>
+    <string name="paywall_feature_matrix">PEX-A बनाम कॉपर तुलना मैट्रिक्स और कस्टम Cv वाल्व प्रीसेट</string>
+    <string name="paywall_feature_sync">असीमित मल्टी-बिल्डिंग इतिहास और क्लाउड सिंक</string>
+    <string name="plan_monthly">मासिक</string>
+    <string name="plan_monthly_price">$4.99/mo</string>
+    <string name="plan_yearly">वार्षिक · सर्वोत्तम मूल्य</string>
+    <string name="plan_yearly_price">$29.99/yr</string>
+    <string name="plan_lifetime">आजीवन अनलॉक</string>
+    <string name="plan_lifetime_price">$59.99</string>
+    <string name="action_subscribe">जारी रखें</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="billing_pending">स्टोर पुष्टिकरण लंबित है</string>
+    <string name="billing_active">HydroDrop Pro सक्रिय (%1$s)</string>
+    <string name="billing_offline_hint">ऑफ़लाइन पूर्वावलोकन में Play Store बिलिंग अनुपलब्ध है; प्रो वर्कफ़्लो का परीक्षण करने के लिए सेटिंग्स में डिबग प्रो पूर्वावलोकन का उपयोग करें।</string>
+    <string name="privacy_policy_label">गोपनीयता नीति</string>
+    <string name="msg_exported_file">तैयार: %1$s</string>
+    <string name="msg_imported_count">%1$d फिक्स्चर प्रविष्टियां आयात की गईं</string>
+    <string name="msg_error_prefix">सूचना: %1$s</string>
+</resources>
