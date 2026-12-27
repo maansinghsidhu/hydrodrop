@@ -51,9 +51,11 @@ class HydroDropUiTest {
     @Test
     fun debugProPreviewUnlocksAiAuditWorkflow() {
         composeRule.onNodeWithTag("btn_settings").performClick()
-        composeRule.onNodeWithTag("switch_pro_preview").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("switch_pro_preview").assertIsOn()
-        composeRule.onNodeWithTag("btn_close_settings").performClick()
+        composeRule.onNodeWithTag("btn_close_settings").performScrollTo().performClick()
         composeRule.onNodeWithTag("badge_tier").assertTextEquals("PRO")
         composeRule.onNodeWithTag("nav_takeoff").performClick()
         composeRule.onNodeWithTag("takeoff_list").performScrollToIndex(1)
