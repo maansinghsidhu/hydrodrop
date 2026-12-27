@@ -213,7 +213,7 @@ object HydraulicSolver {
             .firstOrNull { it.isVelocitySafe && it.isPressureAdequate }
             ?.nominalSize ?: NominalPipeSize.TWO
 
-        val comparisons = buildMaterialComparisons(input, lengthFt, fittingPct, context)
+        val comparisons = buildMaterialComparisons(lengthFt, fittingPct, context)
         val (dwvSize, dwvCap) = recommendDwvPipe(tally.totalDfu)
         val (elbows, tees, valves) = estimateFittings(tally.totalFixtures, lengthFt)
 
@@ -275,7 +275,6 @@ object HydraulicSolver {
     }
 
     private fun buildMaterialComparisons(
-        input: HydraulicJobInput,
         lengthFt: Double,
         fittingPct: Double,
         baseContext: LineLossContext,

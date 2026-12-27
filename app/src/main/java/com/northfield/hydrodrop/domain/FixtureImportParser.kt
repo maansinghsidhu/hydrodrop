@@ -58,17 +58,19 @@ object FixtureImportParser {
     }
 
     private fun parseNameFirst(segment: String): Pair<FixtureType, Int>? {
-        val match = nameFirstRegex.find(segment) ?: return null
-        val fixture = matchFixture(match.groupValues[1].trim()) ?: return null
-        val count = match.groupValues[2].toIntOrNull() ?: return null
-        return fixture to count
+        return nameFirstRegex.find(segment)?.let { match ->
+            val fixture = matchFixture(match.groupValues[1].trim())
+            val count = match.groupValues[2].toIntOrNull()
+            if (fixture != null && count != null) fixture to count else null
+        }
     }
 
     private fun parseCountFirst(segment: String): Pair<FixtureType, Int>? {
-        val match = countFirstRegex.find(segment) ?: return null
-        val count = match.groupValues[1].toIntOrNull() ?: return null
-        val fixture = matchFixture(match.groupValues[2].trim()) ?: return null
-        return fixture to count
+        return countFirstRegex.find(segment)?.let { match ->
+            val count = match.groupValues[1].toIntOrNull()
+            val fixture = matchFixture(match.groupValues[2].trim())
+            if (fixture != null && count != null) fixture to count else null
+        }
     }
 
     private fun matchFixture(rawName: String): FixtureType? {

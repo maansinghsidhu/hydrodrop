@@ -14,6 +14,12 @@ import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
 
+private data class PdfDocData(
+    val job: HydraulicJobInput,
+    val result: HydraulicResult,
+    val fixtureLabels: Map<FixtureType, String>,
+)
+
 private class PdfPaints {
     val header = Paint().apply {
         color = Color.rgb(2, 107, 168)
@@ -56,8 +62,9 @@ object PdfTakeoffWriter {
         val page = doc.startPage(pageInfo)
         val paints = PdfPaints()
 
-        val yAfterSummary = drawSummaryBlock(page.canvas, job, result, paints)
-        drawFixtureBlock(page.canvas, yAfterSummary, job, result, fixtureLabels, paints)
+        val docData = PdfDocData(job, result, fixtureLabels)
+        val yAfterSummary = drawSummaryBlock(page.canvas, docData, paints)
+        drawFixtureBlock(page.canvas, yAfterSummary, docData, paints)
 
         doc.finishPage(page)
         FileOutputStream(outFile).use { stream -> doc.writeTo(stream) }
@@ -67,10 +74,11 @@ object PdfTakeoffWriter {
 
     private fun drawSummaryBlock(
         canvas: Canvas,
-        job: HydraulicJobInput,
-        result: HydraulicResult,
+        data: PdfDocData,
         paints: PdfPaints,
     ): Float {
+        val job = data.job
+        val result = data.result
         var y = 48f
         canvas.drawText("HydroDrop Hydraulic Calculation Sheet", MARGIN_X, y, paints.header)
         y += 22f
@@ -122,11 +130,12 @@ object PdfTakeoffWriter {
     private fun drawFixtureBlock(
         canvas: Canvas,
         startY: Float,
-        job: HydraulicJobInput,
-        result: HydraulicResult,
-        fixtureLabels: Map<FixtureType, String>,
+        data: PdfDocData,
         paints: PdfPaints,
     ) {
+        val job = data.job
+        val result = data.result
+        val fixtureLabels = data.fixtureLabels
         var y = startY
         canvas.drawText("Fixture Schedule", MARGIN_X, y, paints.title)
         y += 18f
