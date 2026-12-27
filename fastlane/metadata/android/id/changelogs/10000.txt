@@ -1,0 +1,5 @@
+Rilis awal v1.0.0:
+- Matriks fixture WSFU &amp; DFU IPC/UPC offline dengan pencarian GPM kurva Hunter
+- Kanvas Telemetri Riser Interaktif dengan bar panas kecepatan FPS &amp; scrubber kehilangan head Hazen-Williams
+- Penentuan ukuran PEX-A, PEX-B, Tembaga Tipe L/M &amp; CPVC + rekomendasi stack DWV
+- Target Bagikan Android, Widget Beranda Glance, ekspor takeoff CSV/teks/PDF, ekstraktor sketsa AI &amp; Sinkronisasi Cloud opsional

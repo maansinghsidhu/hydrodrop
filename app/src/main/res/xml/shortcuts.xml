@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open_fixtures"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_fixtures_short"
+        android:shortcutLongLabel="@string/shortcut_fixtures_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.hydrodrop"
+            android:targetClass="com.northfield.hydrodrop.MainActivity">
+            <extra android:name="hydrodrop_tab" android:value="fixtures" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_riser"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_riser_short"
+        android:shortcutLongLabel="@string/shortcut_riser_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.hydrodrop"
+            android:targetClass="com.northfield.hydrodrop.MainActivity">
+            <extra android:name="hydrodrop_tab" android:value="riser" />
+        </intent>
+    </shortcut>
+</shortcuts>

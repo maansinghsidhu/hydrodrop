@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">Hassas Boru ve DFU Boyutlandırıcı</string>
+    <string name="widget_name">HydroDrop WSFU Boyutlandırıcı</string>
+    <string name="widget_description">Anında saha WSFU - boru çapı hidrolik arama</string>
+    <string name="widget_open_cta">Çalışma Alanını Aç</string>
+    <string name="shortcut_fixtures_short">Armatür Matrisi</string>
+    <string name="shortcut_fixtures_long">IPC/UPC Armatür Matrisini Aç</string>
+    <string name="shortcut_riser_short">Kolon Tuvali</string>
+    <string name="shortcut_riser_long">Kolon Yük Kaybı Tuvalini Aç</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">Armatürler</string>
+    <string name="tab_riser">Kolon</string>
+    <string name="tab_compare">Karşılaştır</string>
+    <string name="tab_takeoff">Metraj</string>
+    <string name="badge_free">ÜCRETSİZ</string>
+    <string name="badge_pro">PRO</string>
+    <string name="cd_settings">Ayarları Aç</string>
+    <string name="cd_pro_upgrade">Pro\'ya Yükselt</string>
+    <string name="cd_ai_extract">Yapay Zeka Taslak Çıkarıcı</string>
+    <string name="cd_new_job">Yeni İş Oluştur</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">Talep Debisi</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">Hız</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">Artık Basınç</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">GÜVENLİ</string>
+    <string name="status_erosion_warn">YÜKSEK FPS</string>
+    <string name="status_pressure_low">DÜŞÜK PSI</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">Besleme Sistemi &amp; Branşman</string>
+    <string name="system_flush_tank">Rezervuar (Tank)</string>
+    <string name="system_flush_valve">Yıkama Valfi (Flush Valve)</string>
+    <string name="branch_cold">Soğuk (%1$s ft/s maks)</string>
+    <string name="branch_hot">Sıcak (%1$s ft/s maks)</string>
+    <string name="branch_dwv">Atıksu (DWV)</string>
+    <string name="section_pipe_parameters">Hidrolik Hat Parametreleri</string>
+    <string name="label_supply_psi">Statik Besleme (PSI)</string>
+    <string name="label_elevation_ft">Kot Farkı (ft)</string>
+    <string name="label_length_ft">Gelişmiş Boru Boyu (ft)</string>
+    <string name="label_fitting_pct" formatted="false">Ek Parça Payı (%)</string>
+    <string name="section_fixture_matrix">IPC/UPC Armatür Matrisi</string>
+    <string name="action_reset_fixtures">Matrisi Temizle</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">%1$s Azalt</string>
+    <string name="cd_increment_fixture">%1$s Artır</string>
+    <string name="empty_matrix_title">Henüz armatür eklenmedi</string>
+    <string name="empty_matrix_body">WSFU, DFU, hız ve artık PSI hesaplamak için yukarıdaki herhangi bir armatür kutusunda + simgesine dokunun veya iş listesi içe aktarın.</string>
+    <string name="cta_load_sample_bath">2.5 Banyo Örneği Yükle</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">Lavabo</string>
+    <string name="fix_wc_tank">Klozet (Rezervuarlı)</string>
+    <string name="fix_wc_valve">Klozet (Valfli)</string>
+    <string name="fix_shower">Duş Başlığı</string>
+    <string name="fix_kitchen_sink">Mutfak Eviyesi</string>
+    <string name="fix_dishwasher">Bulaşık Makinesi</string>
+    <string name="fix_clothes_washer">Çamaşır Makinesi</string>
+    <string name="fix_bathtub">Küvet / Kombo</string>
+    <string name="fix_hose_bibb">Bahçe Musluğu</string>
+    <string name="fix_urinal">Pisuvar (Flush Valve)</string>
+    <string name="fix_floor_drain">Yer Sifonu</string>
+    <string name="fix_laundry_tub">Çamaşır Teknesi</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">Çoklu Branşman Kolon Şeması &amp; Yük Kaybı Scrubber</string>
+    <string name="riser_canvas_subtitle">Hazen-Williams sürtünme kaybını ve FPS hız ısı çubuklarını incelemek için nominal boru çaplarına dokunun veya sürükleyin</string>
+    <string name="label_pipe_material">Boru Malzemesi</string>
+    <string name="label_nominal_size">Nominal Çap: %1$s</string>
+    <string name="label_scrubber_hint">Nominal Boru Çapı Scrubber</string>
+    <string name="label_friction_loss">Sürtünme Kaybı: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">Statik Basınç: %1$s PSI · Ek Parçalar: %2$s ft eşdeğer</string>
+    <string name="label_dwv_sizing">Önerilen DWV Kolonu: %1$s (maks %2$s DFU)</string>
+    <string name="riser_canvas_a11y">%1$s nominal boru, saniyede %2$s feet hız ve %3$s PSI artık basınç gösteren interaktif kolon şeması</string>
+
+    <!-- Compare & Jobs Workbench -->
+    <string name="compare_matrix_title">Malzeme Karşılaştırma Matrisi</string>
+    <string name="compare_matrix_subtitle">%1$s GPM talep için yan yana Hazen-Williams boyutlandırma</string>
+    <string name="col_material">Malzeme</string>
+    <string name="col_rec_size">Önerilen Boyut</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">Kayıp PSI</string>
+    <string name="pro_lock_compare">Pro, tam yan yana malzeme matrisini ve özel Cv vana ön ayarlarını açar</string>
+    <string name="section_valve_presets">Vana &amp; Ek Parça Cv Ön Ayarları</string>
+    <string name="label_valve_cv">Vana Debi Katsayısı (Cv): %1$s</string>
+    <string name="label_valve_drop">Vana ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">Bina &amp; İş Geçmişi</string>
+    <string name="action_save_job">Mevcut İşi Kaydet</string>
+    <string name="action_delete_job">İşi Sil</string>
+    <string name="label_job_name_hint">İş / Bina Adı</string>
+    <string name="dialog_delete_title">Kayıtlı İş Silinsin mi?</string>
+    <string name="dialog_delete_body">%1$s yerel hidrolik iş geçmişinden silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="action_confirm_delete">Sil</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">Boru &amp; Ek Parça Metraj Özeti</string>
+    <string name="takeoff_pipe_line">Ana &amp; Branşman Boru (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">Tahmini Dirsek: %1$d · T Parça: %2$d · Kesme Vanası: %3$d</string>
+    <string name="action_share_text">Metin Özetini Paylaş</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="action_export_pdf">Müfettiş PDF Raporu</string>
+    <string name="action_import_text">Armatür Listesi İçe Aktar</string>
+    <string name="import_dialog_title">Armatür Listesi İçe Aktar (CSV veya Notlar)</string>
+    <string name="import_dialog_hint">Örnek: Lavatory x2, Toilet x2, Shower x1</string>
+    <string name="action_parse_import">Matrize Uygula</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">Yapay Zeka Tesisat Taslağı &amp; Şartname Çıkarıcı</string>
+    <string name="ai_section_subtitle">Firebase AI Logic (gemini-2.5-flash) tarafından desteklenmektedir</string>
+    <string name="ai_pick_image">Not Defteri Taslağını Tara</string>
+    <string name="ai_run_audit">Yapay Zeka Basınç Denetimi Çalıştır</string>
+    <string name="ai_notes_hint">Şartname notlarını veya izometrik kolon detaylarını yapıştırın…</string>
+    <string name="ai_loading">Hidrolik taslak analiz ediliyor…</string>
+    <string name="ai_preview_badge">Çevrimdışı Deterministik Önizleme</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Canlı</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">Ayarlar &amp; Bulut Senkronizasyonu</string>
+    <string name="setting_dynamic_color">Material You Dinamik Renk</string>
+    <string name="setting_dynamic_color_desc">Telemetry Cobalt yerine cihaz duvar kağıdı paletini kullan</string>
+    <string name="setting_pro_preview">Hata Ayıklama / Test Pro Önizlemesi</string>
+    <string name="setting_pro_preview_desc">QA doğrulaması için çevrimdışı Pro kilidini simüle et</string>
+    <string name="sync_section_title">Çoklu Cihaz İş Bulut Senkronizasyonu</string>
+    <string name="sync_signed_out">Çevrimdışı mod — işleri cihazlar arasında yedeklemek için isteğe bağlı olarak giriş yapın</string>
+    <string name="sync_signed_in">%1$s olarak giriş yapıldı</string>
+    <string name="action_google_signin">Google ile Giriş Yap</string>
+    <string name="action_sync_now">İşleri Buluta Senkronize Et</string>
+    <string name="action_sign_out">Çıkış Yap</string>
+    <string name="sync_success">%1$d iş HydroDrop Buluta senkronize edildi</string>
+    <string name="sync_unavailable">Bulut senkronizasyonu canlı Firebase yapılandırması gerektirir; yerel Room depolama alanı etkin kalır.</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">Usta tesisatçılar ve metrajcılar için ticari hidrolik paketi</string>
+    <string name="paywall_feature_ai">Yapay Zeka Taslak &amp; Şartname Sayfası Armatür Çıkarıcı (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">Markalı Müfettiş Onaylı PDF Hidrolik Hesaplama Raporu</string>
+    <string name="paywall_feature_matrix">PEX-A vs. Bakır Karşılaştırma Matrisi &amp; Özel Vana Cv Ön Ayarları</string>
+    <string name="paywall_feature_sync">Sınırsız Çoklu Bina Geçmişi &amp; Bulut Senkronizasyonu</string>
+    <string name="plan_monthly">Aylık</string>
+    <string name="plan_monthly_price">$4.99/ay</string>
+    <string name="plan_yearly">Yıllık · En İyi Değer</string>
+    <string name="plan_yearly_price">$29.99/yıl</string>
+    <string name="plan_lifetime">Ömür Boyu Kilit Açma</string>
+    <string name="plan_lifetime_price">$59.99</string>
+    <string name="action_subscribe">Devam Et</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="billing_pending">Satın alma mağaza onayı bekliyor</string>
+    <string name="billing_active">HydroDrop Pro Aktif (%1$s)</string>
+    <string name="billing_offline_hint">Çevrimdışı önizlemede Play Store faturalandırması kullanılamıyor; Pro iş akışlarını test etmek için Ayarlar\'da Hata Ayıklama Pro Önizlemesini kullanın.</string>
+    <string name="privacy_policy_label">Gizlilik Politikası</string>
+    <string name="msg_exported_file">Hazır: %1$s</string>
+    <string name="msg_imported_count">%1$d armatür kaydı içe aktarıldı</string>
+    <string name="msg_error_prefix">Bildirim: %1$s</string>
+</resources>

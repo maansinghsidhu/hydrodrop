@@ -1,0 +1,15 @@
+HydroDrop é uma bancada de trabalho hidráulica offline para encanadores, estimadores MEP e inspetores.
+
+Calcule Unidades de Aparelhos de Abastecimento de Água (WSFU) IPC/UPC e Unidades de Aparelhos de Drenagem (DFU) com a conversão de demanda da curva de Hunter (caixa de descarga e válvula de descarga), verifique a perda por atrito Hazen-Williams, velocidade de fluxo (FPS), ganho/perda de carga estática e PSI residual em PEX-A, PEX-B, Cobre Tipo L/M e CPVC.
+
+BANCADA DE TRABALHO OFFLINE GRATUITA:
+- Matriz tátil de peças para lavatórios, vasos sanitários, chuveiros, lava-louças, máquinas de lavar, torneiras de jardim, mictórios e ralos.
+- Tela esquemática interativa de colunas multiramal com avisos de erosão por velocidade FPS codificados por cores (5 ft/s quente, 8 ft/s fria) e depurador de tubos nominais.
+- Histórico de projetos locais para um único edifício, dimensionamento de colunas DWV e exportação de orçamento em texto/CSV com um toque.
+- Android Share Target para importar notas de peças CSV/texto e Widget de Tela Inicial Jetpack Glance para consulta instantânea em campo.
+
+HYDRODROP PRO:
+- Extrator de esboços de encanamento e folhas de especificação por IA alimentado por Gemini 2.5 Flash.
+- Exportação de relatório de cálculo hidráulico em PDF com marca para inspetores.
+- Matriz completa de comparação PEX-A vs. Cobre e predefinições de válvula Cv.
+- Histórico ilimitado de múltiplos edifícios e sincronização em nuvem multidispositivo opcional.

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">Dimensionamento Tubi e DFU</string>
+    <string name="widget_name">HydroDrop WSFU Sizer</string>
+    <string name="widget_description">Ricerca idraulica istantanea WSFU e diametro tubi</string>
+    <string name="widget_open_cta">Apri Workspace</string>
+    <string name="shortcut_fixtures_short">Matrice Sanitari</string>
+    <string name="shortcut_fixtures_long">Apri Matrice Sanitari IPC/UPC</string>
+    <string name="shortcut_riser_short">Canvas Riser</string>
+    <string name="shortcut_riser_long">Apri Canvas Perdite di Carico</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">Sanitari</string>
+    <string name="tab_riser">Riser</string>
+    <string name="tab_compare">Confronta</string>
+    <string name="tab_takeoff">Takeoff</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_pro">PRO</string>
+    <string name="cd_settings">Apri Impostazioni</string>
+    <string name="cd_pro_upgrade">Passa a Pro</string>
+    <string name="cd_ai_extract">Estrattore IA Schizzi</string>
+    <string name="cd_new_job">Nuova Commessa</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">Portata Richiesta</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">Velocità</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">Residua</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">SICURO</string>
+    <string name="status_erosion_warn">FPS ALTO</string>
+    <string name="status_pressure_low">PSI BASSO</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">Sistema di Mandata e Diramazione</string>
+    <string name="system_flush_tank">Serbatoio di Scarico</string>
+    <string name="system_flush_valve">Valvola di Scarico</string>
+    <string name="branch_cold">Fredda (max %1$s ft/s)</string>
+    <string name="branch_hot">Calda (max %1$s ft/s)</string>
+    <string name="branch_dwv">Scarico DWV</string>
+    <string name="section_pipe_parameters">Parametri Linea Idraulica</string>
+    <string name="label_supply_psi">Mandata Statica (PSI)</string>
+    <string name="label_elevation_ft">Dislivello (ft)</string>
+    <string name="label_length_ft">Lunghezza Sviluppata (ft)</string>
+    <string name="label_fitting_pct" formatted="false">Tolleranza Raccordi (%)</string>
+    <string name="section_fixture_matrix">Matrice Sanitari IPC/UPC</string>
+    <string name="action_reset_fixtures">Azzera Matrice</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">Diminuisci %1$s</string>
+    <string name="cd_increment_fixture">Aumenta %1$s</string>
+    <string name="empty_matrix_title">Nessun sanitario inserito</string>
+    <string name="empty_matrix_body">Tocca + su un sanitario o importa una lista per calcolare WSFU, DFU, velocità e PSI residua.</string>
+    <string name="cta_load_sample_bath">Carica Esempio 2.5 Bagni</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">Lavabo</string>
+    <string name="fix_wc_tank">Water Closet (Serbatoio)</string>
+    <string name="fix_wc_valve">Water Closet (Valvola)</string>
+    <string name="fix_shower">Soffione Doccia</string>
+    <string name="fix_kitchen_sink">Lavello Cucina</string>
+    <string name="fix_dishwasher">Lavastoviglie</string>
+    <string name="fix_clothes_washer">Lavatrice</string>
+    <string name="fix_bathtub">Vasca / Combinata</string>
+    <string name="fix_hose_bibb">Rubinetto Esterno</string>
+    <string name="fix_urinal">Orinatoio (Valvola)</string>
+    <string name="fix_floor_drain">Scarico a Pavimento</string>
+    <string name="fix_laundry_tub">Vasca Lavanderia</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">Schema Montanti e Perdite di Carico</string>
+    <string name="riser_canvas_subtitle">Tocca o trascina i diametri nominali per verificare perdite Hazen-Williams e velocità FPS</string>
+    <string name="label_pipe_material">Materiale Tubo</string>
+    <string name="label_nominal_size">Diametro Nominale: %1$s</string>
+    <string name="label_scrubber_hint">Regola Diametro Nominale</string>
+    <string name="label_friction_loss">Perdita di Carico: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">Testa Statica: %1$s PSI · Raccordi: %2$s ft equiv.</string>
+    <string name="label_dwv_sizing">Colonna DWV Consigliata: %1$s (max %2$s DFU)</string>
+    <string name="riser_canvas_a11y">Schema montante interattivo con tubo nominale %1$s a %2$s piedi al secondo e pressione residua di %3$s PSI</string>
+    <string name="compare_matrix_title">Matrice di Confronto Materiali</string>
+    <string name="compare_matrix_subtitle">Dimensionamento Hazen-Williams affiancato per %1$s GPM</string>
+    <string name="col_material">Materiale</string>
+    <string name="col_rec_size">Diam. Cons.</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">Perdita PSI</string>
+    <string name="pro_lock_compare">Pro sblocca la matrice materiali completa e i preset valvola Cv</string>
+    <string name="section_valve_presets">Preset Valvole e Raccordi Cv</string>
+    <string name="label_valve_cv">Coefficiente Portata Valvola (Cv): %1$s</string>
+    <string name="label_valve_drop">Valvola ΔP: %1$s PSI</string>
+    <string name="section_saved_jobs">Storico Edifici e Commesse</string>
+    <string name="action_save_job">Salva Commessa</string>
+    <string name="action_delete_job">Elimina Commessa</string>
+    <string name="label_job_name_hint">Nome Commessa / Edificio</string>
+    <string name="dialog_delete_title">Eliminare Commessa?</string>
+    <string name="dialog_delete_body">Rimuovere %1$s dallo storico locale? L\'operazione è irreversibile.</string>
+    <string name="action_confirm_delete">Elimina</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">Riepilogo Tubi e Raccordi (Takeoff)</string>
+    <string name="takeoff_pipe_line">Tubi Principali e Diramazioni (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">Stima Gomiti: %1$d · Tè: %2$d · Valvole Intercettazione: %3$d</string>
+    <string name="action_share_text">Condividi Riepilogo Testo</string>
+    <string name="action_export_csv">Esporta CSV</string>
+    <string name="action_export_pdf">Report PDF Ispettore</string>
+    <string name="action_import_text">Importa Lista Sanitari</string>
+    <string name="import_dialog_title">Importa Lista Sanitari (CSV o Note)</string>
+    <string name="import_dialog_hint">Esempio: Lavabo x2, Water Closet x2, Doccia x1</string>
+    <string name="action_parse_import">Applica alla Matrice</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">Estrattore IA Schizzi e Capitolati</string>
+    <string name="ai_section_subtitle">Alimentato da Firebase AI Logic (gemini-2.5-flash)</string>
+    <string name="ai_pick_image">Scansiona Schizzo Blocco Note</string>
+    <string name="ai_run_audit">Esegui Verifica Pressione IA</string>
+    <string name="ai_notes_hint">Incolla note di capitolato o dettagli colonne montanti...</string>
+    <string name="ai_loading">Analisi dello schema idraulico...</string>
+    <string name="ai_preview_badge">Anteprima Deterministica Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">Impostazioni e Sincronizzazione Cloud</string>
+    <string name="setting_dynamic_color">Colore Dinamico Material You</string>
+    <string name="setting_dynamic_color_desc">Usa la palette dello sfondo anziché Telemetry Cobalt</string>
+    <string name="setting_pro_preview">Debug / Test Anteprima Pro</string>
+    <string name="setting_pro_preview_desc">Simula sblocco Pro offline per test di QA</string>
+    <string name="sync_section_title">Sincronizzazione Cloud Commesse</string>
+    <string name="sync_signed_out">Modalità offline — accedi facoltativamente per sincronizzare i lavori</string>
+    <string name="sync_signed_in">Accesso effettuato come %1$s</string>
+    <string name="action_google_signin">Accedi con Google</string>
+    <string name="action_sync_now">Sincronizza su Cloud</string>
+    <string name="action_sign_out">Esci</string>
+    <string name="sync_success">Sincronizzate %1$d commessa/e su HydroDrop Cloud</string>
+    <string name="sync_unavailable">La sincronizzazione richiede Firebase configurato; lo storage locale Room rimane attivo.</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">Suite idraulica commerciale per idraulici esperti ed estimator</string>
+    <string name="paywall_feature_ai">Estrattore IA Sanitari da Schizzi e Capitolati (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">Report di Calcolo PDF Professionale per Ispettori</string>
+    <string name="paywall_feature_matrix">Matrice PEX-A vs Rame e Preset Valvole Cv</string>
+    <string name="paywall_feature_sync">Storico Illimitato e Sincronizzazione Cloud</string>
+    <string name="plan_monthly">Mensile</string>
+    <string name="plan_monthly_price">4,99 €/mese</string>
+    <string name="plan_yearly">Annuale · Miglior Valore</string>
+    <string name="plan_yearly_price">29,99 €/anno</string>
+    <string name="plan_lifetime">Sblocco a Vita</string>
+    <string name="plan_lifetime_price">59,99 €</string>
+    <string name="action_subscribe">Continua</string>
+    <string name="action_restore_purchases">Ripristina Acquisti</string>
+    <string name="billing_pending">Acquisto in attesa di conferma dallo store</string>
+    <string name="billing_active">HydroDrop Pro Attivo (%1$s)</string>
+    <string name="billing_offline_hint">Google Play Billing non disponibile offline; usa Anteprima Pro in Impostazioni per testare le funzioni.</string>
+    <string name="privacy_policy_label">Informativa sulla Privacy</string>
+    <string name="msg_exported_file">Pronto: %1$s</string>
+    <string name="msg_imported_count">Importate %1$d voci di sanitari</string>
+    <string name="msg_error_prefix">Avviso: %1$s</string>
+</resources>

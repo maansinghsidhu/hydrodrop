@@ -1,0 +1,15 @@
+HydroDrop adalah workbench hidrolik offline-first untuk tukang ledeng, estimator MEP, dan inspektur.
+
+Hitung Water Supply Fixture Units (WSFU) dan Drainage Fixture Units (DFU) IPC/UPC dengan konversi permintaan kurva Hunter (tangki flush dan katup flush), lalu verifikasi kehilangan gesekan Hazen-Williams, kecepatan aliran (FPS), perolehan/kehilangan head statis, dan PSI residu di PEX-A, PEX-B, Tembaga Tipe L/M, serta CPVC.
+
+WORKBENCH OFFLINE GRATIS:
+- Grid Matriks Fixture Taktil untuk wastafel, kloset, shower, mesin cuci piring, mesin cuci, keran selang, urinal, dan floor drain
+- Kanvas skema riser multi-cabang interaktif dengan peringatan erosi kecepatan FPS berwarna (5 ft/s panas, 8 ft/s dingin) dan scrubber pipa nominal
+- Penjadwalan pekerjaan lokal bangunan tunggal, penentuan ukuran stack DWV, dan ekspor takeoff teks/CSV sekali ketuk
+- Target Bagikan Android untuk mengimpor catatan fixture CSV/teks dan Widget Beranda Glance Jetpack untuk pencarian lapangan instan
+
+HYDRODROP PRO:
+- Ekstraktor Sketsa &amp; Lembar Spesifikasi Plambing AI didukung oleh Gemini 2.5 Flash
+- Ekspor lembar perhitungan hidrolik PDF siap inspektur bermerek
+- Matriks perbandingan PEX-A vs. Tembaga penuh &amp; preset katup Cv kustom
+- Riwayat multi-bangunan tanpa batas &amp; Sinkronisasi Cloud opsional

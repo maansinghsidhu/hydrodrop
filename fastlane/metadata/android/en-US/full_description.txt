@@ -1,0 +1,15 @@
+HydroDrop is an offline-first hydraulic workbench for plumbers, MEP estimators, and inspectors.
+
+Calculate IPC/UPC Water Supply Fixture Units (WSFU) and Drainage Fixture Units (DFU) with Hunter's curve demand conversion (flush-tank and flush-valve), then verify Hazen-Williams friction loss, flow velocity (FPS), static head gain/loss, and residual PSI across PEX-A, PEX-B, Type L/M Copper, and CPVC.
+
+FREE OFFLINE WORKBENCH:
+- Tactile Fixture Matrix Grid for lavatories, water closets, showers, dishwashers, washers, hose bibbs, urinals, and floor drains
+- Interactive multi-branch riser schematic Canvas with color-coded FPS velocity erosion warnings (5 ft/s hot, 8 ft/s cold) and nominal pipe scrubber
+- Single-building local job schedule, DWV stack sizing, and one-tap text/CSV takeoff export
+- Android Share Target to import CSV/text fixture notes and Jetpack Glance Home Widget for instant field lookup
+
+HYDRODROP PRO:
+- AI Plumbing Sketch & Spec-Sheet Extractor powered by Gemini 2.5 Flash
+- Branded inspector-ready PDF hydraulic calculation sheet export
+- Full PEX-A vs. Copper comparison matrix and custom valve Cv presets
+- Unlimited multi-building history and optional multi-device Cloud Sync

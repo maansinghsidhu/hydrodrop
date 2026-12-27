@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HydroDrop</string>
+    <string name="app_tagline">Pipa Presisi &amp; Sizer DFU</string>
+    <string name="widget_name">Sizer WSFU HydroDrop</string>
+    <string name="widget_description">Pencarian hidrolik diameter pipa WSFU lapangan instan</string>
+    <string name="widget_open_cta">Buka Workbench</string>
+    <string name="shortcut_fixtures_short">Matriks Fixture</string>
+    <string name="shortcut_fixtures_long">Buka Matriks Fixture IPC/UPC</string>
+    <string name="shortcut_riser_short">Kanvas Riser</string>
+    <string name="shortcut_riser_long">Buka Kanvas Kehilangan Tinggi Riser</string>
+
+    <!-- Workbench Tabs & Header -->
+    <string name="tab_fixtures">Fixture</string>
+    <string name="tab_riser">Riser</string>
+    <string name="tab_compare">Bandingkan</string>
+    <string name="tab_takeoff">Takeoff</string>
+    <string name="badge_free">GRATIS</string>
+    <string name="badge_pro">PRO</string>
+    <string name="cd_settings">Buka Pengaturan</string>
+    <string name="cd_pro_upgrade">Tingkatkan ke Pro</string>
+    <string name="cd_ai_extract">Ekstraktor Sketsa AI</string>
+    <string name="cd_new_job">Buat Pekerjaan Baru</string>
+
+    <!-- KPI Matrix Strip -->
+    <string name="kpi_wsfu_dfu">WSFU / DFU</string>
+    <string name="kpi_wsfu_dfu_val">%1$s / %2$s</string>
+    <string name="kpi_flow_gpm">Aliran Permintaan</string>
+    <string name="kpi_flow_val">%1$s GPM</string>
+    <string name="kpi_velocity_fps">Kecepatan</string>
+    <string name="kpi_velocity_val">%1$s ft/s</string>
+    <string name="kpi_residual_psi">Residu</string>
+    <string name="kpi_residual_val">%1$s PSI</string>
+    <string name="status_laminar_safe">AMAN</string>
+    <string name="status_erosion_warn">FPS TINGGI</string>
+    <string name="status_pressure_low">PSI RENDAH</string>
+
+    <!-- Fixtures Workbench -->
+    <string name="section_supply_system">Sistem Pasokan &amp; Cabang</string>
+    <string name="system_flush_tank">Tangki Flush</string>
+    <string name="system_flush_valve">Katup Flush</string>
+    <string name="branch_cold">Dingin (%1$s ft/s maks)</string>
+    <string name="branch_hot">Panas (%1$s ft/s maks)</string>
+    <string name="branch_dwv">Pembuangan DWV</string>
+    <string name="section_pipe_parameters">Parameter Jalur Hidrolik</string>
+    <string name="label_supply_psi">Pasokan Statis (PSI)</string>
+    <string name="label_elevation_ft">Kenaikan Ketinggian (ft)</string>
+    <string name="label_length_ft">Panjang Dikembangkan (ft)</string>
+    <string name="label_fitting_pct" formatted="false">Tunjangan Fitting (%)</string>
+    <string name="section_fixture_matrix">Matriks Fixture IPC/UPC</string>
+    <string name="action_reset_fixtures">Kosongkan Matriks</string>
+    <string name="fixture_wsfu_dfu_meta">%1$s WSFU · %2$s DFU</string>
+    <string name="cd_decrement_fixture">Kurangi %1$s</string>
+    <string name="cd_increment_fixture">Tambah %1$s</string>
+    <string name="empty_matrix_title">Belum ada fixture yang dicatat</string>
+    <string name="empty_matrix_body">Ketuk + pada ubin fixture di atas atau impor daftar pekerjaan untuk menghitung WSFU, DFU, kecepatan, dan PSI residu.</string>
+    <string name="cta_load_sample_bath">Muat Sampel 2.5 Kamar Mandi</string>
+
+    <!-- Fixture Names -->
+    <string name="fix_lavatory">Wastafel</string>
+    <string name="fix_wc_tank">Kloset (Tangki)</string>
+    <string name="fix_wc_valve">Kloset (Katup)</string>
+    <string name="fix_shower">Kepala Shower</string>
+    <string name="fix_kitchen_sink">Bak Cuci Piring</string>
+    <string name="fix_dishwasher">Mesin Cuci Piring</string>
+    <string name="fix_clothes_washer">Mesin Cuci Baju</string>
+    <string name="fix_bathtub">Bathtub / Kombo</string>
+    <string name="fix_hose_bibb">Keran Selang</string>
+    <string name="fix_urinal">Urinal (Katup Flush)</string>
+    <string name="fix_floor_drain">Floor Drain</string>
+    <string name="fix_laundry_tub">Bak Cuci Laundry</string>
+
+    <!-- Riser Canvas Workbench -->
+    <string name="riser_canvas_title">Skema Riser Multi-Cabang &amp; Scrub Kehilangan Tinggi</string>
+    <string name="riser_canvas_subtitle">Ketuk atau seret ukuran pipa nominal untuk memeriksa kehilangan gesekan Hazen-Williams dan bar panas kecepatan FPS</string>
+    <string name="label_pipe_material">Material Pipa</string>
+    <string name="label_nominal_size">Diameter Nominal: %1$s</string>
+    <string name="label_scrubber_hint">Scrub Ukuran Pipa Nominal</string>
+    <string name="label_friction_loss">Kehilangan Gesekan: %1$s PSI (%2$s PSI/100ft)</string>
+    <string name="label_static_loss">Head Statis: %1$s PSI · Fitting: %2$s ft ekuiv.</string>
+    <string name="label_dwv_sizing">Rekomendasi Stack DWV: %1$s (maks %2$s DFU)</string>
+    <string name="riser_canvas_a11y">Skema riser interaktif menampilkan pipa nominal %1$s pada %2$s kaki per detik dan residu %3$s PSI</string>
+
+    <!-- Compare & Jobs Workbench -->
+    <string name="compare_matrix_title">Matriks Perbandingan Material</string>
+    <string name="compare_matrix_subtitle">Penentuan ukuran Hazen-Williams berdampingan untuk permintaan %1$s GPM</string>
+    <string name="col_material">Material</string>
+    <string name="col_rec_size">Ukuran Rekomendasi</string>
+    <string name="col_velocity">FPS</string>
+    <string name="col_loss">Kehilangan PSI</string>
+    <string name="pro_lock_compare">Pro membuka matriks material berdampingan penuh &amp; preset katup Cv kustom</string>
+    <string name="section_valve_presets">Preset Katup &amp; Fitting Cv</string>
+    <string name="label_valve_cv">Koefisien Aliran Katup (Cv): %1$s</string>
+    <string name="label_valve_drop">ΔP Katup: %1$s PSI</string>
+    <string name="section_saved_jobs">Riwayat Bangunan &amp; Pekerjaan</string>
+    <string name="action_save_job">Simpan Pekerjaan Saat Ini</string>
+    <string name="action_delete_job">Hapus Pekerjaan</string>
+    <string name="label_job_name_hint">Nama Pekerjaan / Bangunan</string>
+    <string name="dialog_delete_title">Hapus Pekerjaan Tersimpan?</string>
+    <string name="dialog_delete_body">Hapus %1$s dari riwayat pekerjaan hidrolik lokal? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="action_confirm_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+
+    <!-- Takeoff, AI, Export & Sync Workbench -->
+    <string name="takeoff_bom_title">Ringkasan Takeoff Pipa &amp; Fitting</string>
+    <string name="takeoff_pipe_line">Pipa Utama &amp; Cabang (%1$s %2$s): %3$s ft</string>
+    <string name="takeoff_fittings_line">Perkiraan Siku: %1$d · Tee: %2$d · Katup Isolasi: %3$d</string>
+    <string name="action_share_text">Bagikan Ringkasan Teks</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_export_pdf">Lembar PDF Inspektur</string>
+    <string name="action_import_text">Impor Daftar Fixture</string>
+    <string name="import_dialog_title">Impor Daftar Fixture (CSV atau Catatan)</string>
+    <string name="import_dialog_hint">Contoh: Lavatory x2, Toilet x2, Shower x1</string>
+    <string name="action_parse_import">Terapkan ke Matriks</string>
+
+    <!-- AI Sketch / Spec Extractor -->
+    <string name="ai_section_title">Ekstraktor Sketsa &amp; Spesifikasi Plambing AI</string>
+    <string name="ai_section_subtitle">Didukung oleh Firebase AI Logic (gemini-2.5-flash)</string>
+    <string name="ai_pick_image">Pindai Sketsa Notepad</string>
+    <string name="ai_run_audit">Jalankan Audit Tekanan AI</string>
+    <string name="ai_notes_hint">Tempel catatan spesifikasi atau detail riser isometrik…</string>
+    <string name="ai_loading">Menganalisis sketsa hidrolik…</string>
+    <string name="ai_preview_badge">Pratinjau Deterministik Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+
+    <!-- Cloud Sync & Settings -->
+    <string name="settings_title">Pengaturan &amp; Sinkronisasi Cloud</string>
+    <string name="setting_dynamic_color">Warna Dinamis Material You</string>
+    <string name="setting_dynamic_color_desc">Gunakan palet wallpaper perangkat alih-alih Telemetry Cobalt</string>
+    <string name="setting_pro_preview">Pratinjau Debug / Tes Pro</string>
+    <string name="setting_pro_preview_desc">Simulasikan buka kunci Pro offline untuk verifikasi QA</string>
+    <string name="sync_section_title">Sinkronisasi Cloud Pekerjaan Multi-Perangkat</string>
+    <string name="sync_signed_out">Mode offline — masuk secara opsional untuk mencadangkan pekerjaan di berbagai perangkat</string>
+    <string name="sync_signed_in">Masuk sebagai %1$s</string>
+    <string name="action_google_signin">Masuk dengan Google</string>
+    <string name="action_sync_now">Sinkronkan Pekerjaan ke Cloud</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="sync_success">Berhasil menyinkronkan %1$d pekerjaan ke HydroDrop Cloud</string>
+    <string name="sync_unavailable">Sinkronisasi cloud memerlukan konfigurasi Firebase aktif; penyimpanan Room lokal tetap aktif.</string>
+
+    <!-- Paywall / Pro -->
+    <string name="paywall_title">HydroDrop Pro</string>
+    <string name="paywall_subtitle">Suite hidrolik komersial untuk tukang ledeng master &amp; estimator</string>
+    <string name="paywall_feature_ai">Ekstraktor Fixture Sketsa &amp; Lembar Spesifikasi AI (gemini-2.5-flash)</string>
+    <string name="paywall_feature_pdf">Lembar Perhitungan Hidrolik PDF Siap Inspektur Bermerek</string>
+    <string name="paywall_feature_matrix">Matriks Perbandingan PEX-A vs. Tembaga &amp; Preset Katup Cv Kustom</string>
+    <string name="paywall_feature_sync">Riwayat Multi-Bangunan Tanpa Batas &amp; Sinkronisasi Cloud</string>
+    <string name="plan_monthly">Bulanan</string>
+    <string name="plan_monthly_price">$4.99/bln</string>
+    <string name="plan_yearly">Tahunan · Nilai Terbaik</string>
+    <string name="plan_yearly_price">$29.99/thn</string>
+    <string name="plan_lifetime">Buka Kunci Seumur Hidup</string>
+    <string name="plan_lifetime_price">$59.99</string>
+    <string name="action_subscribe">Lanjutkan</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="billing_pending">Pembelian menunggu konfirmasi toko</string>
+    <string name="billing_active">HydroDrop Pro Aktif (%1$s)</string>
+    <string name="billing_offline_hint">Penagihan Play Store tidak tersedia dalam pratinjau offline; gunakan Pratinjau Debug Pro di Pengaturan untuk menguji alur kerja Pro.</string>
+    <string name="privacy_policy_label">Kebijakan Privasi</string>
+    <string name="msg_exported_file">Siap: %1$s</string>
+    <string name="msg_imported_count">Mengimpor %1$d entri fixture</string>
+    <string name="msg_error_prefix">Pemberitahuan: %1$s</string>
+</resources>

@@ -1,0 +1,5 @@
+Erste Version v1.0.0:
+- Offline IPC/UPC WSFU & DFU Sanitäreinheiten-Matrix mit Hunter-Kurven GPM-Abfrage.
+- Interactive Riser Telemetry Canvas mit FPS-Geschwindigkeit-Wärmebalken & Hazen-Williams-Druckverlust-Scrubber.
+- PEX-A, PEX-B, Kupfer Typ L/M & CPVC Dimensionierung + DWV-Fallrohr-Empfehlung.
+- Android Share Target, Glance Home-Widget, CSV/Text/PDF Massenermittlungsexport, KI-Skizzenextractor & optionale Cloud-Synchronisierung.

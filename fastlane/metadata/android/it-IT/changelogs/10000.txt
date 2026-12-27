@@ -1,0 +1,5 @@
+Rilascio iniziale v1.0.0:
+- Matrice sanitari offline IPC/UPC WSFU & DFU con ricerca GPM curva di Hunter
+- Canvas telematico montanti con barre termiche di velocità FPS e calcolo Hazen-Williams
+- Dimensionamento PEX-A, PEX-B, Rame Tipo L/M & CPVC + raccomandazioni colonne DWV
+- Android Share Target, Widget Home Glance, export CSV/Testo/PDF ed estrattore IA con Cloud Sync opzionale

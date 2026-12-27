@@ -1,0 +1,15 @@
+HydroDrop è un banco di lavoro idraulico offline per idraulici, estimator MEP e ispettori.
+
+Calcola le unità di carico idraulico IPC/UPC (WSFU) e le unità di scarico (DFU) con la conversione della curva di Hunter, verificando le perdite di carico Hazen-Williams, la velocità del flusso (FPS), il dislivello e la pressione residua su PEX-A, PEX-B, Rame Tipo L/M e CPVC.
+
+BANCO DI LAVORO OFFLINE GRATUITO:
+- Griglia matrice sanitari per lavabi, WC, docce, lavastoviglie, lavatrici, rubinetti, orinatoi e scarichi a pavimento
+- Schema montanti e Canvas interattivo con avvisi di erosione FPS (5 ft/s caldo, 8 ft/s freddo) e cursore diametri nominali
+- Gestione commesse locali, dimensionamento colonne scarico DWV ed esportazione take-off in CSV/testo
+- Android Share Target per importare note e Widget Home Glance per consultazioni rapide
+
+HYDRODROP PRO:
+- Estrattore IA per schizzi e capitolati idraulici alimentato da Gemini 2.5 Flash
+- Esportazione report di calcolo PDF pronti per ispettori
+- Matrice di confronto PEX-A vs Rame e preimpostazioni valvole Cv personalizzate
+- Storico edifici illimitato e sincronizzazione cloud multi-dispositivo opzionale
