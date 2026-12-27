@@ -70,7 +70,9 @@ fun FixturesWorkbenchScreen(
     val totalCount = job.fixtureCounts.values.sum()
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("fixtures_list"),
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {

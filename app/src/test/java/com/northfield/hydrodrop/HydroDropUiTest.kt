@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.hydrodrop.data.ai.HydraulicAiExtractor
@@ -18,8 +19,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp-420dpi")
 class HydroDropUiTest {
 
     @get:Rule
@@ -28,6 +31,7 @@ class HydroDropUiTest {
     @Test
     fun matrixWorkbenchRendersAndStepsFixturesAcrossTabs() {
         composeRule.onNodeWithTag("kpi_wsfu_dfu").assertIsDisplayed()
+        composeRule.onNodeWithTag("fixtures_list").performScrollToIndex(3)
         composeRule.onNodeWithTag("fix_plus_LAVATORY").performClick()
         composeRule.onNodeWithTag("nav_riser").performClick()
         composeRule.onNodeWithTag("riser_schematic_canvas").assertIsDisplayed()
@@ -44,10 +48,9 @@ class HydroDropUiTest {
     fun debugProPreviewUnlocksAiAuditWorkflow() {
         composeRule.onNodeWithTag("btn_settings").performClick()
         composeRule.onNodeWithTag("switch_pro_preview").performClick()
-        composeRule.activityRule.scenario.onActivity {
-            it.onBackPressedDispatcher.onBackPressed()
-        }
+        composeRule.onNodeWithTag("btn_close_settings").performClick()
         composeRule.onNodeWithTag("nav_takeoff").performClick()
+        composeRule.onNodeWithTag("takeoff_list").performScrollToIndex(1)
         composeRule.onNodeWithTag("input_ai_notes").performTextInput("Lavatory x2, Shower x1")
         composeRule.onNodeWithTag("btn_ai_run_audit").performClick()
         composeRule.waitUntil(timeoutMillis = 3000) {

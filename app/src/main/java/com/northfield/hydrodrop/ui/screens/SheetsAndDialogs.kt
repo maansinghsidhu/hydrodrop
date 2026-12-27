@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -66,7 +68,7 @@ fun PaywallBottomSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            PaywallHeaderSection(billing = billing, isPro = isPro)
+            PaywallHeaderSection(billing = billing, isPro = isPro, onDismiss = onDismiss)
             PlanOptionCard(
                 title = stringResource(R.string.plan_yearly),
                 price = stringResource(R.string.plan_yearly_price),
@@ -120,11 +122,24 @@ fun PaywallBottomSheet(
 private fun PaywallHeaderSection(
     billing: BillingUiState,
     isPro: Boolean,
+    onDismiss: () -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.paywall_title),
-        style = MaterialTheme.typography.headlineSmall,
-    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.paywall_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier.testTag("btn_close_paywall"),
+        ) {
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_cancel))
+        }
+    }
     Text(
         text = stringResource(R.string.paywall_subtitle),
         style = MaterialTheme.typography.bodyMedium,
@@ -224,10 +239,22 @@ fun SettingsBottomSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag("btn_close_settings"),
+                ) {
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_cancel))
+                }
+            }
             SettingSwitchRow(
                 title = stringResource(R.string.setting_dynamic_color),
                 subtitle = stringResource(R.string.setting_dynamic_color_desc),
