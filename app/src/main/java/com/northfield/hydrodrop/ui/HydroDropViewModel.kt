@@ -15,10 +15,10 @@ import com.northfield.hydrodrop.data.billing.ProPlan
 import com.northfield.hydrodrop.data.cloud.CloudSyncState
 import com.northfield.hydrodrop.data.cloud.HydroCloudSyncRepository
 import com.northfield.hydrodrop.data.export.PdfTakeoffWriter
+import com.northfield.hydrodrop.data.local.HydraulicJobEntity
 import com.northfield.hydrodrop.data.local.HydroDropDatabase
 import com.northfield.hydrodrop.data.local.HydroPreferences
 import com.northfield.hydrodrop.data.local.HydroPreferencesRepository
-import com.northfield.hydrodrop.data.local.HydraulicJobEntity
 import com.northfield.hydrodrop.data.local.JobJsonCodec
 import com.northfield.hydrodrop.domain.BranchType
 import com.northfield.hydrodrop.domain.FixtureImportParser
@@ -116,6 +116,7 @@ class HydroDropViewModel(
     ) { values ->
         val tab = values[0] as WorkbenchTab
         val job = values[1] as HydraulicJobInput
+
         @Suppress("UNCHECKED_CAST")
         val saved = values[2] as List<HydraulicJobEntity>
         val rawPrefs = values[3] as HydroPreferences
