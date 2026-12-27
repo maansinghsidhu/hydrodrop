@@ -3,8 +3,11 @@ package com.northfield.hydrodrop
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
@@ -49,16 +52,17 @@ class HydroDropUiTest {
         composeRule.onNodeWithTag("btn_settings").performClick()
         composeRule.onNodeWithTag("switch_pro_preview").performClick()
         composeRule.onNodeWithTag("btn_close_settings").performClick()
+        composeRule.waitUntil(timeoutMillis = 5000) {
+            composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("nav_takeoff").performClick()
         composeRule.onNodeWithTag("takeoff_list").performScrollToIndex(1)
         composeRule.onNodeWithTag("input_ai_notes").performTextInput("Lavatory x2, Shower x1")
-        composeRule.onNodeWithTag("btn_ai_run_audit").performClick()
-        composeRule.waitUntil(timeoutMillis = 3000) {
-            runCatching {
-                composeRule.onNodeWithTag("ai_result_box").assertIsDisplayed()
-                true
-            }.getOrDefault(false)
+        composeRule.onNodeWithTag("btn_ai_run_audit").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5000) {
+            composeRule.onAllNodesWithTag("ai_result_box").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithTag("ai_result_box").performScrollTo().assertIsDisplayed()
     }
 
     @Test

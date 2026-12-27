@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.CompareArrows
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Settings
@@ -293,7 +293,7 @@ fun WorkbenchMatrixNavBar(
             WorkbenchNavCell(
                 selected = activeTab == WorkbenchTab.COMPARE,
                 label = stringResource(R.string.tab_compare),
-                icon = Icons.Outlined.CompareArrows,
+                icon = Icons.AutoMirrored.Outlined.CompareArrows,
                 tag = "nav_compare",
                 onClick = { onSelectTab(WorkbenchTab.COMPARE) },
                 modifier = Modifier.weight(1f),
