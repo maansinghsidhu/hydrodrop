@@ -128,11 +128,10 @@ spotless {
                 "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "ktlint_standard_binary-expression-wrapping" to "disabled",
                 "ktlint_standard_chain-wrapping" to "disabled",
-                "ktlint_standard_wrapping" to "disabled",
                 "ktlint_standard_trailing-comma-on-call-site" to "disabled",
                 "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
                 "ktlint_standard_string-template-indent" to "disabled",
-                "max_line_length" to "120",
+                "ktlint_standard_max-line-length" to "disabled",
             ),
         )
     }
